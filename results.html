@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>Your Property Matches | KRIB</title>
+<style>
+:root{--bg:#08090d;--surface:#101116;--surface2:#15161d;--gold:#f2bd4c;--gold-dark:#d89520;--gold-soft:#ffe09a;--text:#f7f5f0;--muted:#a8a8b1;--dim:#777985;--border:rgba(242,189,76,.16);--green:#80cba0;--blue:#8db8ef}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(48,55,83,.28),transparent 48%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;width:100%;padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.header{min-height:76px;padding:16px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.055);background:rgba(8,9,13,.82)}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:35px;height:35px;border:1px solid rgba(242,189,76,.6);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:18px;font-weight:800}.brand-name{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--gold)}.brand-tagline{color:var(--dim);font-size:9px;letter-spacing:1.1px;margin-top:3px}.header-actions{display:flex;gap:9px}.icon-button{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--gold);display:grid;place-items:center;font-size:17px}
+main{width:100%;max-width:680px;margin:auto;padding:25px 18px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}h1{font-size:clamp(25px,7vw,31px);letter-spacing:-.8px;font-weight:750}.intro{color:var(--muted);font-size:13px;line-height:1.7;margin-top:9px;max-width:470px}
+.request-card{margin-top:21px;padding:16px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(135deg,rgba(242,189,76,.09),rgba(16,17,22,.92))}.request-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.request-label{font-size:9px;color:var(--gold);font-weight:750;letter-spacing:1.3px;text-transform:uppercase}.ticket-ref{font-size:9px;color:var(--dim)}.request-title{font-size:14px;font-weight:750;margin-top:11px}.request-meta{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:9px}.request-meta span{font-size:10px;color:var(--muted)}.request-meta strong{color:#e8e3d8;font-weight:650}.request-foot{border-top:1px solid rgba(255,255,255,.07);margin-top:13px;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.request-foot span{font-size:10px;color:var(--muted)}.request-foot button{border:0;background:none;color:var(--gold);font-size:10px;font-weight:750}
+.result-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.summary-item{padding:13px 10px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:var(--surface)}.summary-number{font-size:20px;font-weight:800;color:var(--gold-soft)}.summary-label{font-size:9px;color:var(--muted);margin-top:4px;line-height:1.4}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:25px 1px 12px}.section-title{font-size:15px;font-weight:750}.section-subtitle{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.5}.demo-tag{font-size:9px;color:var(--dim);border:1px solid rgba(255,255,255,.1);padding:5px 8px;border-radius:20px;white-space:nowrap}.filter-row{display:flex;gap:8px;overflow-x:auto;padding:1px 0 9px;scrollbar-width:none}.filter-row::-webkit-scrollbar{display:none}.filter-btn{flex:0 0 auto;border:1px solid rgba(255,255,255,.09);background:var(--surface);color:var(--muted);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:650}.filter-btn.active{border-color:rgba(242,189,76,.55);background:rgba(242,189,76,.1);color:var(--gold-soft)}
+.property-list{display:grid;gap:14px}.property-card{overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,#121319,#0e0f14)}.property-image{height:190px;position:relative;background:#1b1c23;overflow:hidden}.property-image img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82)}.image-fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#292a32,#171820);color:rgba(242,189,76,.45);font-size:42px}.match-badge{position:absolute;top:12px;left:12px;padding:7px 10px;border-radius:30px;background:rgba(8,9,13,.88);border:1px solid rgba(242,189,76,.35);color:var(--gold-soft);font-size:9px;font-weight:750;backdrop-filter:blur(8px)}.save-btn{position:absolute;top:10px;right:10px;width:35px;height:35px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(8,9,13,.78);color:#fff;font-size:17px;display:grid;place-items:center}.save-btn.saved{color:var(--gold);border-color:var(--gold)}.image-count{position:absolute;right:12px;bottom:11px;padding:5px 8px;border-radius:20px;background:rgba(8,9,13,.78);color:#fff;font-size:9px}.property-content{padding:15px}.property-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.property-name{font-size:14px;font-weight:750;line-height:1.4}.property-location{font-size:10px;color:var(--muted);margin-top:5px}.property-price{text-align:right;white-space:nowrap;color:var(--gold-soft);font-size:14px;font-weight:800}.property-price small{display:block;font-size:9px;color:var(--dim);font-weight:500;margin-top:3px}.property-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.property-tag{padding:6px 8px;border:1px solid rgba(255,255,255,.08);border-radius:7px;color:var(--muted);font-size:9px}.match-reason{margin-top:13px;padding:10px 11px;border-radius:9px;background:rgba(242,189,76,.055);color:var(--muted);font-size:10px;line-height:1.6}.match-reason strong{color:var(--gold-soft)}.property-actions{display:flex;gap:9px;margin-top:14px}.details-btn,.contact-btn{min-height:42px;border-radius:9px;padding:0 13px;font-size:10px;font-weight:750}.details-btn{flex:1;border:1px solid rgba(242,189,76,.4);background:rgba(242,189,76,.09);color:var(--gold-soft)}.contact-btn{border:1px solid rgba(255,255,255,.1);background:var(--surface);color:var(--muted)}.property-details{display:none;margin-top:13px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}.property-details.open{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.detail-copy{font-size:10px;color:var(--muted);line-height:1.7}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.detail-cell{padding:10px;border-radius:9px;background:#17181f}.detail-cell span{display:block;font-size:9px;color:var(--dim)}.detail-cell strong{display:block;font-size:10px;margin-top:5px;color:#e8e3d8}
+.empty-state{display:none;text-align:center;padding:27px 15px;border:1px dashed rgba(255,255,255,.13);border-radius:13px;color:var(--muted);font-size:11px;line-height:1.6}.empty-state strong{display:block;color:var(--text);margin-bottom:4px}.info-card{margin-top:22px;padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:var(--surface)}.info-card strong{display:block;font-size:11px}.info-card p{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}.support-card{margin-top:13px;padding:16px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(130deg,rgba(242,189,76,.08),rgba(16,17,22,.8))}.support-card strong{font-size:12px}.support-card p{font-size:10px;color:var(--muted);line-height:1.6;margin-top:5px}.support-btn{width:100%;min-height:43px;margin-top:13px;border:1px solid rgba(242,189,76,.45);border-radius:9px;background:rgba(242,189,76,.09);color:var(--gold-soft);font-size:10px;font-weight:750}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;width:100%;min-height:77px;padding:10px 7px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(12,13,18,.96);backdrop-filter:blur(18px);border-top:1px solid rgba(242,189,76,.17)}.nav-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:var(--dim);font-size:10px;font-weight:550}.nav-icon{font-size:19px;line-height:1}.nav-item.active{color:var(--gold)}.nav-item.active:before{content:"";position:absolute;top:-10px;width:24px;height:2px;border-radius:5px;background:var(--gold);box-shadow:0 0 10px rgba(242,189,76,.5)}.toast{position:fixed;z-index:50;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));transform:translate(-50%,15px);width:max-content;max-width:calc(100% - 35px);padding:12px 17px;background:#202127;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:11px;opacity:0;pointer-events:none;transition:.25s;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){main{padding-top:38px}.header{padding-left:max(22px,calc((100% - 680px)/2));padding-right:max(22px,calc((100% - 680px)/2))}}@media(max-width:380px){.property-image{height:165px}.property-content{padding:13px}.property-price{font-size:12px}}
+
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+<body>
+<div class="app">
+<header class="header"><div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div><div class="header-actions"><button class="icon-button" type="button" aria-label="Help" onclick="showToast('Help centre coming soon.')">?</button><button class="icon-button" type="button" aria-label="Profile" onclick="location.href='profile.html'">♙</button></div></header>
+<main>
+  <div class="eyebrow">Your property matches</div>
+  <h1>Results for You</h1>
+  <p class="intro">KRIB has organised your property options into close matches and alternatives, based on the requirements in your request.</p>
+
+  <section class="request-card" id="requestCard" hidden><div class="request-top"><span class="request-label">Released property results</span><span class="ticket-ref" id="ticketRef">Ticket · —</span></div><div class="request-title" id="requestTitle">Your request</div><div class="request-meta"><span>⌖ <strong id="requestLocation">Location not specified</strong></span><span>Budget <strong id="requestBudget">Not specified</strong></span></div><div class="request-foot"><span id="requestCount">0 property options prepared</span><button type="button" id="viewTicketBtn">View ticket ↗</button></div></section>
+
+  <section class="result-summary" id="resultSummary" hidden><div class="summary-item"><div class="summary-number" id="totalCount">0</div><div class="summary-label">Total options</div></div><div class="summary-item"><div class="summary-number" id="closeCount">0</div><div class="summary-label">Close matches</div></div><div class="summary-item"><div class="summary-number" id="alternativeCount">0</div><div class="summary-label">Alternatives</div></div></section>
+
+  <div class="section-head"><div><div class="section-title">Your property options</div><div class="section-subtitle">Compare the details and save properties you like.</div></div><span class="demo-tag" id="releaseTag">Awaiting results</span></div>
+  <div class="filter-row" role="group" aria-label="Filter property results"><button class="filter-btn active" data-filter="all">All 0</button><button class="filter-btn" data-filter="close">Close matches</button><button class="filter-btn" data-filter="alternative">Alternatives</button><button class="filter-btn" data-filter="saved">Saved</button></div>
+
+  <div class="section-head" data-close-heading style="margin-top:14px"><div><div class="section-title">Close matches <span style="color:var(--gold)" id="closeHeadingCount">· 0</span></div><div class="section-subtitle">Options that closely fit your requirements.</div></div></div>
+  <section class="property-list" id="propertyList"></section>
+  <div class="section-head" data-alternative-heading style="margin:12px 1px 0"><div><div class="section-title">Alternative options <span style="color:var(--gold)" id="alternativeHeadingCount">· 0</span></div><div class="section-subtitle">Other options that may still work for you.</div></div></div>
+  <section class="property-list" id="alternativeList"></section>
+  <div class="empty-state" id="emptyState" style="display:block"><strong>Loading your property results</strong>Please wait while KRIB checks for results released to your account.</div>
+  <section class="info-card"><strong>Before you make a decision</strong><p>These options are presented for comparison. Property availability, ownership, condition, asking price and additional charges must be confirmed by KRIB. Do not make payment to a property owner or agent until the necessary checks have been completed.</p></section>
+  <section class="support-card"><strong>Need help choosing?</strong><p>Ask the KRIB team about a listing, request more details or discuss an alternative that better fits your needs.</p><button class="support-btn" type="button" id="supportBtn">Discuss these results with KRIB ↗</button></section>
+</main>
+<nav class="bottom-nav"><a href="home.html" class="nav-item"><span class="nav-icon">⌂</span><span>Home</span></a><a href="krib-my-requests.html" class="nav-item"><span class="nav-icon">▤</span><span>My Requests</span></a><a href="notification.html" class="nav-item"><span class="nav-icon">♧</span><span>Notifications</span></a><a href="profile.html" class="nav-item"><span class="nav-icon">♙</span><span>Profile</span></a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const closeList = $("propertyList");
+  const alternativeList = $("alternativeList");
+  const emptyState = $("emptyState");
+  const filters = [...document.querySelectorAll(".filter-btn")];
+  let toastTimer;
+  let currentRequest = null;
+  let properties = [];
+  let currentFilter = "all";
+  let savedIds = new Set();
+  const savedKey = "krib_saved_property_results_v1";
+
+  try { savedIds = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]")); } catch (_) {}
+
+  function showToast(message) {
+    const toast = $("toast"); toast.textContent = message; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function money(value) {
+    if (value === null || value === undefined || value === "") return "Price on request";
+    const amount = Number(value);
+    return Number.isFinite(amount) ? new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",maximumFractionDigits:0}).format(amount) : "Price on request";
+  }
+  function titleCase(value) {
+    return String(value || "").replace(/[_-]+/g," ").replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function requestLocation(details) {
+    const loc = details?.location;
+    if (loc && typeof loc === "object") return [loc.preferred_area, loc.lga, loc.state, loc.country].filter(Boolean).join(", ") || "Location not specified";
+    return typeof loc === "string" && loc.trim() ? loc : "Location not specified";
+  }
+  function requestBudget(details) {
+    const budget = details?.budget;
+    if (!budget || typeof budget !== "object") return "Not specified";
+    const currency = budget.currency || "NGN";
+    const fmt = n => Number.isFinite(Number(n)) ? new Intl.NumberFormat("en-NG", {style:"currency",currency,maximumFractionDigits:0}).format(Number(n)) : "—";
+    return `${fmt(budget.minimum)} – ${fmt(budget.maximum)}`;
+  }
+  function updateRequestHeader(request, rows) {
+    const details = request.request_details || {};
+    const propertyType = details.other_property_type || details.property_type || "Find a House request";
+    $("ticketRef").textContent = `Ticket · ${request.ticket_id || "Being processed"}`;
+    $("requestTitle").textContent = titleCase(propertyType);
+    $("requestLocation").textContent = requestLocation(details);
+    $("requestBudget").textContent = requestBudget(details);
+    $("requestCount").textContent = `${rows.length} ${rows.length === 1 ? "property option" : "property options"} prepared`;
+    $("requestCard").hidden = false;
+    $("resultSummary").hidden = false;
+    $("viewTicketBtn").onclick = () => { window.location.href = "ticket-management.html"; };
+  }
+  function imageUrl(row) {
+    const images = Array.isArray(row.image_urls) ? row.image_urls : [];
+    return images.find(item => typeof item === "string" && /^https?:\/\//i.test(item)) || "";
+  }
+  function propertyCard(row) {
+    const id = String(row.id);
+    const type = row.match_category === "alternative" ? "alternative" : "close_match";
+    const image = imageUrl(row);
+    const bedroomTag = Number.isInteger(row.bedrooms) ? `<span class="property-tag">${row.bedrooms} Bedroom${row.bedrooms === 1 ? "" : "s"}</span>` : "";
+    const bathroomTag = Number.isInteger(row.bathrooms) ? `<span class="property-tag">${row.bathrooms} Bathroom${row.bathrooms === 1 ? "" : "s"}</span>` : "";
+    const name = row.property_name || row.property_type || "Property listing";
+    const period = row.price_period ? titleCase(row.price_period) : "Price period not specified";
+    const saved = savedIds.has(id);
+    const description = row.description || "Contact KRIB for further information about this property.";
+    const ref = id.slice(0,8).toUpperCase();
+    return `<article class="property-card" data-type="${type}" data-id="${escapeHtml(id)}">
+      <div class="property-image"><div class="image-fallback">⌂</div>${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" onerror="this.style.display='none'">` : ""}<span class="match-badge">${type === "alternative" ? "Alternative option" : "★ Close match"}</span><button class="save-btn ${saved ? "saved" : ""}" type="button" aria-label="Save property" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>${imagesCount(row)} </div>
+      <div class="property-content"><div class="property-top"><div><div class="property-name">${escapeHtml(name)}</div><div class="property-location">${escapeHtml(row.location || "Location not specified")}</div></div><div class="property-price">${escapeHtml(money(row.price))}<small>${escapeHtml(period)}</small></div></div>
+      <div class="property-tags">${bedroomTag}${bathroomTag}${row.property_type ? `<span class="property-tag">${escapeHtml(titleCase(row.property_type))}</span>` : ""}</div>
+      <div class="match-reason"><strong>${type === "alternative" ? "Why consider it:" : "Property details:"}</strong> ${escapeHtml(description)}</div>
+      <div class="property-actions"><button class="details-btn" type="button" aria-expanded="false">View property details ↗</button><button class="contact-btn" type="button" data-property="${escapeHtml(id)}">Ask KRIB</button></div>
+      <div class="property-details"><p class="detail-copy">${escapeHtml(description)}</p><div class="detail-grid"><div class="detail-cell"><span>Property type</span><strong>${escapeHtml(titleCase(row.property_type || "Not specified"))}</strong></div><div class="detail-cell"><span>Rental / price period</span><strong>${escapeHtml(period)}</strong></div><div class="detail-cell"><span>Bedrooms</span><strong>${Number.isInteger(row.bedrooms) ? row.bedrooms : "Not specified"}</strong></div><div class="detail-cell"><span>Bathrooms</span><strong>${Number.isInteger(row.bathrooms) ? row.bathrooms : "Not specified"}</strong></div><div class="detail-cell"><span>Listing reference</span><strong>${escapeHtml(ref)}</strong></div><div class="detail-cell"><span>Availability</span><strong>Confirm with KRIB</strong></div></div></div></div></article>`;
+  }
+  function imagesCount(row) {
+    const count = Array.isArray(row.image_urls) ? row.image_urls.length : 0;
+    return count ? `<span class="image-count">${count} photo${count === 1 ? "" : "s"}</span>` : "";
+  }
+  function applyFilter(filter) {
+    currentFilter = filter;
+    const visible = properties.filter(row => {
+      const type = row.match_category === "alternative" ? "alternative" : "close_match";
+      return filter === "all" || (filter === "close" && type === "close_match") || (filter === "alternative" && type === "alternative") || (filter === "saved" && savedIds.has(String(row.id)));
+    });
+    closeList.innerHTML = visible.filter(row => row.match_category !== "alternative").map(propertyCard).join("");
+    alternativeList.innerHTML = visible.filter(row => row.match_category === "alternative").map(propertyCard).join("");
+    const closeVisible = visible.filter(row => row.match_category !== "alternative").length;
+    const altVisible = visible.filter(row => row.match_category === "alternative").length;
+    closeList.style.display = closeVisible ? "grid" : "none";
+    alternativeList.style.display = altVisible ? "grid" : "none";
+    $("closeHeadingCount").textContent = `· ${properties.filter(row => row.match_category !== "alternative").length}`;
+    $("alternativeHeadingCount").textContent = `· ${properties.filter(row => row.match_category === "alternative").length}`;
+    document.querySelector("[data-close-heading]").style.display = closeVisible ? "flex" : "none";
+    document.querySelector("[data-alternative-heading]").style.display = altVisible ? "flex" : "none";
+    emptyState.style.display = visible.length ? "none" : "block";
+    if (!visible.length) emptyState.innerHTML = `<strong>${filter === "saved" ? "No saved properties yet" : "No properties in this view"}</strong>${filter === "saved" ? "Tap the heart on a property to save it here." : "Choose another filter to see released results."}`;
+    filters.forEach(btn => btn.classList.toggle("active", btn.dataset.filter === filter));
+  }
+  function contactKRIB(propertyId = "") {
+    const ticket = currentRequest?.ticket_id || "not yet assigned";
+    const message = propertyId ? `Hello KRIB, I would like more information about property listing ${propertyId}. My ticket reference is ${ticket}.` : `Hello KRIB, I would like help reviewing my property results. My ticket reference is ${ticket}.`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+  }
+  document.addEventListener("click", event => {
+    const save = event.target.closest(".save-btn");
+    if (save) {
+      const card = save.closest(".property-card"); const id = card?.dataset.id; if (!id) return;
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      try { localStorage.setItem(`${savedKey}_${(window.kribCurrentUserId || "")}`, JSON.stringify([...savedIds])); } catch (_) {}
+      showToast(savedIds.has(id) ? "Property saved to your shortlist." : "Property removed from your shortlist.");
+      applyFilter(currentFilter); return;
+    }
+    const details = event.target.closest(".details-btn");
+    if (details) {
+      const panel = details.closest(".property-card").querySelector(".property-details");
+      const open = panel.classList.toggle("open"); details.setAttribute("aria-expanded", String(open));
+      details.textContent = open ? "Hide property details ↑" : "View property details ↗"; return;
+    }
+    const ask = event.target.closest("[data-property]");
+    if (ask) contactKRIB(ask.dataset.property);
+  });
+  filters.forEach(btn => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
+  $("supportBtn").addEventListener("click", () => contactKRIB());
+
+  async function initialize() {
+    const supabase = window.kribSupabase;
+    if (!supabase) { emptyState.innerHTML = "<strong>Connection unavailable</strong>KRIB could not connect to Supabase. Check supabase-config.js."; return; }
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (session) window.kribCurrentUserId = session.user.id;
+    if (sessionError || !session) { window.location.replace("login.html"); return; }
+
+    const { data: requests, error: requestError } = await supabase
+      .from("service_requests")
+      .select("id,user_id,request_type,ticket_id,request_details,created_at")
+      .eq("user_id", session.user.id)
+      .eq("request_type", "find_house")
+      .order("created_at", { ascending: false });
+    if (requestError) throw requestError;
+    if (!requests?.length) {
+      emptyState.innerHTML = "<strong>No Find a House request found</strong>Submit a Find a House request first. Your released property matches will appear here.";
+      return;
+    }
+
+    const userSavedKey = `${savedKey}_${session.user.id}`;
+    try { savedIds = new Set(JSON.parse(localStorage.getItem(userSavedKey) || "[]")); } catch (_) {}
+    const requestIds = requests.map(row => row.id);
+    const { data: rows, error: resultError } = await supabase
+      .from("request_property_results")
+      .select("id,request_id,property_name,property_type,location,price,price_period,bedrooms,bathrooms,description,image_urls,match_category,is_published,created_at")
+      .in("request_id", requestIds)
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+    if (resultError) throw resultError;
+    const releasedRows = rows || [];
+    const requestWithResults = requests.find(request => releasedRows.some(item => item.request_id === request.id));
+    if (!requestWithResults) {
+      emptyState.innerHTML = "<strong>Your property results are not ready yet</strong>KRIB has not released property matches for your request. Once the team publishes them, they will appear here.";
+      return;
+    }
+    currentRequest = requestWithResults;
+    properties = releasedRows.filter(item => item.request_id === currentRequest.id);
+    updateRequestHeader(currentRequest, properties);
+    $("totalCount").textContent = properties.length;
+    $("closeCount").textContent = properties.filter(item => item.match_category !== "alternative").length;
+    $("alternativeCount").textContent = properties.filter(item => item.match_category === "alternative").length;
+    filters[0].textContent = `All ${properties.length}`;
+    $("releaseTag").textContent = "Released listings";
+    applyFilter("all");
+  }
+  initialize().catch(error => {
+    console.error("KRIB Results:", error);
+    emptyState.innerHTML = `<strong>Could not load your property results</strong>${escapeHtml(error.message || "Please refresh the page or contact KRIB.")}`;
+  });
+})();
+</script>
+</body>
+</html>

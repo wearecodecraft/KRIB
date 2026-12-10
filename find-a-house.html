@@ -1,0 +1,1828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>Find a House for Me | KRIB</title>
+
+<style>
+:root {
+  --bg:#08090d;
+  --surface:#101116;
+  --surface2:#15161d;
+  --gold:#f2bd4c;
+  --gold-dark:#d89520;
+  --gold-soft:#ffe09a;
+  --text:#f7f5f0;
+  --muted:#a8a8b1;
+  --dim:#777985;
+  --border:rgba(242,189,76,.16);
+  --green:#80cba0;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(48,55,83,.28),transparent 48%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  min-height:100vh;
+  width:100%;
+  padding-bottom:calc(105px + env(safe-area-inset-bottom));
+}
+
+.header {
+  min-height:76px;
+  padding:16px 19px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  background:rgba(8,9,13,.82);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-mark {
+  width:35px;
+  height:35px;
+  border:1px solid rgba(242,189,76,.6);
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:18px;
+  font-weight:800;
+}
+
+.brand-name {
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+.brand-tagline {
+  color:var(--dim);
+  font-size:9px;
+  letter-spacing:1.1px;
+  margin-top:3px;
+}
+
+.header-actions {
+  display:flex;
+  gap:9px;
+}
+
+.icon-button {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:17px;
+}
+
+main {
+  width:100%;
+  max-width:680px;
+  margin:auto;
+  padding:25px 18px 25px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+h1 {
+  font-size:clamp(25px,7vw,31px);
+  letter-spacing:-.8px;
+  font-weight:750;
+}
+
+.intro {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-top:9px;
+  max-width:440px;
+}
+
+.progress-card {
+  margin-top:24px;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+}
+
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.progress-label {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.progress-count {
+  font-size:11px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+.progress-track {
+  height:4px;
+  background:#292a31;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:20%;
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft));
+  border-radius:10px;
+  transition:width .3s ease;
+}
+
+.step-dots {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin-top:13px;
+}
+
+.step-dot {
+  height:3px;
+  background:#30313a;
+  border-radius:10px;
+}
+
+.step-dot.active {
+  background:var(--gold);
+}
+
+.step-dot.done {
+  background:var(--gold-dark);
+}
+
+.form-card {
+  margin-top:19px;
+  padding:20px 17px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:17px;
+  background:linear-gradient(145deg,#121319,#0e0f14);
+}
+
+.step-panel {
+  display:none;
+  animation:fadeIn .25s ease;
+}
+
+.step-panel.active {
+  display:block;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(5px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.step-number {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.step-title {
+  font-size:19px;
+  font-weight:750;
+  line-height:1.4;
+}
+
+.step-description {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:7px;
+  margin-bottom:22px;
+}
+
+.option-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.option-card {
+  min-height:91px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:13px;
+  padding:14px 12px;
+  background:var(--surface);
+  color:var(--text);
+  text-align:left;
+  transition:.2s;
+}
+
+.option-card.selected {
+  border-color:rgba(242,189,76,.7);
+  background:rgba(242,189,76,.09);
+  box-shadow:inset 0 0 0 1px rgba(242,189,76,.12);
+}
+
+.option-icon {
+  display:block;
+  font-size:21px;
+  margin-bottom:9px;
+}
+
+.option-name {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+}
+
+.option-description {
+  display:block;
+  font-size:10px;
+  color:var(--dim);
+  margin-top:4px;
+  line-height:1.5;
+}
+
+.field-group {
+  margin-bottom:17px;
+}
+
+.field-label {
+  display:block;
+  color:var(--text);
+  font-size:11px;
+  font-weight:650;
+  margin-bottom:9px;
+}
+
+.field-input,
+.field-select {
+  width:100%;
+  min-height:48px;
+  padding:0 13px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  outline:none;
+  background:#15161d;
+  color:var(--text);
+  font-size:12px;
+  transition:.2s;
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color:rgba(242,189,76,.65);
+}
+
+.field-input::placeholder {
+  color:#777985;
+}
+
+.field-select {
+  appearance:none;
+}
+
+.field-select option {
+  background:#15161d;
+  color:var(--text);
+}
+
+.field-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.custom-location {
+  display:none;
+  margin-top:12px;
+}
+
+.custom-location.visible {
+  display:block;
+}
+
+.urgency-list {
+  display:grid;
+  gap:10px;
+}
+
+.urgency-option {
+  width:100%;
+  padding:15px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+}
+
+.urgency-option.selected {
+  border-color:rgba(242,189,76,.7);
+  background:rgba(242,189,76,.08);
+}
+
+.urgency-icon {
+  width:39px;
+  height:39px;
+  flex-shrink:0;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:rgba(242,189,76,.1);
+  color:var(--gold);
+  font-size:17px;
+}
+
+.urgency-text strong {
+  display:block;
+  font-size:12px;
+}
+
+.urgency-text span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.currency-field {
+  position:relative;
+}
+
+.currency-field span {
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+}
+
+.currency-field input {
+  padding-left:39px;
+}
+
+.helper-text {
+  font-size:10px;
+  color:var(--dim);
+  line-height:1.6;
+  margin-top:8px;
+}
+
+.review-box {
+  border:1px solid rgba(255,255,255,.08);
+  background:#15161d;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.review-row {
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.review-row:last-child {
+  border-bottom:0;
+}
+
+.review-key {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.review-value {
+  font-size:11px;
+  color:var(--gold-soft);
+  font-weight:650;
+  text-align:right;
+  max-width:58%;
+  overflow-wrap:anywhere;
+}
+
+.review-note {
+  margin-top:14px;
+  padding:13px;
+  border-radius:10px;
+  background:rgba(242,189,76,.06);
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.form-error {
+  display:none;
+  margin-top:13px;
+  padding:11px 12px;
+  border:1px solid rgba(229,138,138,.25);
+  background:rgba(229,138,138,.07);
+  border-radius:9px;
+  color:#e9a3a3;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.form-error.visible {
+  display:block;
+}
+
+.form-actions {
+  display:flex;
+  gap:10px;
+  margin-top:23px;
+}
+
+.back-button,
+.next-button {
+  min-height:48px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.back-button {
+  width:37%;
+  border:1px solid rgba(255,255,255,.1);
+  background:var(--surface);
+  color:var(--muted);
+}
+
+.next-button {
+  flex:1;
+  border:1px solid var(--gold);
+  background:linear-gradient(120deg,var(--gold-dark),var(--gold));
+  color:#17120a;
+}
+
+.back-button:disabled {
+  display:none;
+}
+
+.next-button:active,
+.back-button:active {
+  transform:scale(.98);
+}
+
+.bottom-nav {
+  position:fixed;
+  z-index:20;
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  min-height:77px;
+  padding:10px 7px calc(10px + env(safe-area-inset-bottom));
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:rgba(12,13,18,.96);
+  backdrop-filter:blur(18px);
+  border-top:1px solid rgba(242,189,76,.17);
+}
+
+.nav-item {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-decoration:none;
+  color:var(--dim);
+  font-size:10px;
+  font-weight:550;
+}
+
+.nav-icon {
+  font-size:19px;
+  line-height:1;
+}
+
+.nav-item.active {
+  color:var(--gold);
+}
+
+.nav-item.active::before {
+  content:"";
+  position:absolute;
+  top:-10px;
+  width:24px;
+  height:2px;
+  border-radius:5px;
+  background:var(--gold);
+  box-shadow:0 0 10px rgba(242,189,76,.5);
+}
+
+.toast {
+  position:fixed;
+  z-index:50;
+  left:50%;
+  bottom:calc(95px + env(safe-area-inset-bottom));
+  transform:translate(-50%,15px);
+  width:max-content;
+  max-width:calc(100% - 35px);
+  padding:12px 17px;
+  background:#202127;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-size:11px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  text-align:center;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(min-width:700px) {
+  main {
+    padding-top:38px;
+  }
+
+  .header {
+    padding-left:max(22px,calc((100% - 680px)/2));
+    padding-right:max(22px,calc((100% - 680px)/2));
+  }
+}
+
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div>
+
+  <div class="header-actions">
+    <button class="icon-button" onclick="showToast('Help centre coming soon.')">?</button>
+    <button class="icon-button" onclick="showToast('Profile page coming soon.')">♙</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="eyebrow">Property discovery</div>
+  <h1>Find a House for Me</h1>
+  <p class="intro">
+    Tell us what you're looking for. KRIB will help you find
+    properties that match your needs and budget.
+  </p>
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <span class="progress-label" id="progressLabel">Property type</span>
+      <span class="progress-count" id="progressCount">Step 1 of 5</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="step-dots">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+  </section>
+
+  <section class="form-card">
+
+    <!-- STEP 1: PROPERTY TYPE -->
+    <div class="step-panel active" data-step="0">
+      <div class="step-number">STEP 01 — PROPERTY TYPE</div>
+      <h2 class="step-title">What type of property do you need?</h2>
+      <p class="step-description">
+        Select the type of property you would like KRIB to find.
+      </p>
+
+      <div class="option-grid" id="propertyOptions">
+        <button class="option-card" data-value="Apartment">
+          <span class="option-icon">⌂</span>
+          <span class="option-name">Apartment</span>
+          <span class="option-description">Flat or self-contained living</span>
+        </button>
+
+        <button class="option-card" data-value="House">
+          <span class="option-icon">⌂</span>
+          <span class="option-name">House</span>
+          <span class="option-description">Standalone residential house</span>
+        </button>
+
+        <button class="option-card" data-value="Duplex">
+          <span class="option-icon">▥</span>
+          <span class="option-name">Duplex</span>
+          <span class="option-description">Multi-level residential property</span>
+        </button>
+
+        <button class="option-card" data-value="Studio">
+          <span class="option-icon">▣</span>
+          <span class="option-name">Studio</span>
+          <span class="option-description">Compact living space</span>
+        </button>
+
+        <button class="option-card" data-value="Shared accommodation">
+          <span class="option-icon">♧</span>
+          <span class="option-name">Shared accommodation</span>
+          <span class="option-description">Room or shared living space</span>
+        </button>
+
+        <button class="option-card" data-value="Other">
+          <span class="option-icon">✦</span>
+          <span class="option-name">Other</span>
+          <span class="option-description">Something different</span>
+        </button>
+      </div>
+
+      <div class="field-group" id="otherPropertyGroup" style="display:none;margin-top:17px;">
+        <label class="field-label" for="otherProperty">Describe your preferred property</label>
+        <input class="field-input" id="otherProperty"
+          placeholder="Enter property type">
+      </div>
+    </div>
+
+    <!-- STEP 2: LOCATION -->
+    <div class="step-panel" data-step="1">
+      <div class="step-number">STEP 02 — LOCATION</div>
+      <h2 class="step-title">Where would you like to live?</h2>
+      <p class="step-description">
+        Tell us your preferred location. You can also enter a
+        neighbourhood or location that is not listed.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="country">Country</label>
+        <select class="field-select" id="country">
+          <option value="Nigeria" selected>Nigeria</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="state">State</label>
+        <select class="field-select" id="state">
+          <option value="">Select a state</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="lga">Local Government Area (LGA)</label>
+        <select class="field-select" id="lga" disabled>
+          <option value="">Select a state first</option>
+        </select>
+        <p class="helper-text" id="lgaHelper">Choose a state to view its Local Government Areas.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="specificLocation">
+          Preferred area / neighbourhood <span style="color:var(--dim);font-weight:400;">(Optional)</span>
+        </label>
+        <input class="field-input" id="specificLocation"
+          placeholder="e.g. Ewet Housing, Shelter Afrique, GRA, a street or landmark">
+        <p class="helper-text">Enter the exact town, neighbourhood, estate, street, or landmark you prefer.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="locationNotes">
+          Additional location details <span style="color:var(--dim);font-weight:400;">(Optional)</span>
+        </label>
+        <input class="field-input" id="locationNotes"
+          placeholder="Any other location preferences?">
+      </div>
+    </div>
+
+    <!-- STEP 3: URGENCY -->
+    <div class="step-panel" data-step="2">
+      <div class="step-number">STEP 03 — TIMELINE</div>
+      <h2 class="step-title">When do you need the property?</h2>
+      <p class="step-description">
+        Let us know how soon you would like to move.
+      </p>
+
+      <div class="urgency-list" id="urgencyOptions">
+        <button class="urgency-option" data-value="Immediately">
+          <span class="urgency-icon">⚡</span>
+          <span class="urgency-text">
+            <strong>Immediately</strong>
+            <span>I need a property as soon as possible</span>
+          </span>
+        </button>
+
+        <button class="urgency-option" data-value="Within 2 weeks">
+          <span class="urgency-icon">◷</span>
+          <span class="urgency-text">
+            <strong>Within 2 weeks</strong>
+            <span>I'm looking to move very soon</span>
+          </span>
+        </button>
+
+        <button class="urgency-option" data-value="Within 1 month">
+          <span class="urgency-icon">▦</span>
+          <span class="urgency-text">
+            <strong>Within 1 month</strong>
+            <span>I have a little time to prepare</span>
+          </span>
+        </button>
+
+        <button class="urgency-option" data-value="Within 3 months">
+          <span class="urgency-icon">◫</span>
+          <span class="urgency-text">
+            <strong>Within 3 months</strong>
+            <span>I'm planning ahead</span>
+          </span>
+        </button>
+
+        <button class="urgency-option" data-value="Flexible">
+          <span class="urgency-icon">✦</span>
+          <span class="urgency-text">
+            <strong>Flexible</strong>
+            <span>I can move whenever I find the right property</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: BUDGET -->
+    <div class="step-panel" data-step="3">
+      <div class="step-number">STEP 04 — BUDGET</div>
+      <h2 class="step-title">What is your budget?</h2>
+      <p class="step-description">
+        Set your expected budget range so KRIB can focus on
+        properties within your financial expectations.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="currency">Currency</label>
+        <select class="field-select" id="currency">
+          <option value="NGN">NGN — Nigerian Naira (₦)</option>
+          <option value="USD">USD — US Dollar ($)</option>
+          <option value="GBP">GBP — British Pound (£)</option>
+          <option value="EUR">EUR — Euro (€)</option>
+          <option value="GHS">GHS — Ghanaian Cedi (₵)</option>
+          <option value="Other">Other currency</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="minBudget">Minimum budget</label>
+          <div class="currency-field">
+            <span id="currencySymbol">₦</span>
+            <input class="field-input" type="number" min="0"
+              id="minBudget" placeholder="0">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="maxBudget">Maximum budget</label>
+          <div class="currency-field">
+            <span id="currencySymbol2">₦</span>
+            <input class="field-input" type="number" min="0"
+              id="maxBudget" placeholder="0">
+          </div>
+        </div>
+      </div>
+
+      <p class="helper-text">
+        Enter the total amount you are comfortable spending on the property.
+        Make sure both amounts use the same currency.
+      </p>
+    </div>
+
+    <!-- STEP 5: REVIEW -->
+    <div class="step-panel" data-step="4">
+      <div class="step-number">STEP 05 — REVIEW REQUEST</div>
+      <h2 class="step-title">Review your property request</h2>
+      <p class="step-description">
+        Check your information carefully before proceeding.
+      </p>
+
+      <div class="review-box">
+        <div class="review-row">
+          <span class="review-key">Property type</span>
+          <span class="review-value" id="reviewProperty">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Country</span>
+          <span class="review-value" id="reviewCountry">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">State / Region</span>
+          <span class="review-value" id="reviewState">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Local Government Area</span>
+          <span class="review-value" id="reviewLga">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Preferred area</span>
+          <span class="review-value" id="reviewSpecificLocation">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Additional location details</span>
+          <span class="review-value" id="reviewLocationNotes">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Move-in timeline</span>
+          <span class="review-value" id="reviewUrgency">—</span>
+        </div>
+
+        <div class="review-row">
+          <span class="review-key">Budget range</span>
+          <span class="review-value" id="reviewBudget">—</span>
+        </div>
+      </div>
+
+      <div class="review-note">
+        Your request will be reviewed before it becomes an active KRIB
+        request. Account verification, acceptance of the terms, and
+        the applicable request payment will be handled in the next stage.
+      </div>
+    </div>
+
+    <div class="form-error" id="formError"></div>
+
+    <div class="form-actions">
+      <button class="back-button" id="backBtn" disabled>← Back</button>
+      <button class="next-button" id="nextBtn">Continue →</button>
+    </div>
+
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+
+  <a href="my-requests.html" class="nav-item">
+    <span class="nav-icon">▤</span>
+    <span>My Requests</span>
+  </a>
+
+  <a href="notifications.html" class="nav-item">
+    <span class="nav-icon">♧</span>
+    <span>Notifications</span>
+  </a>
+
+  <a href="profile.html" class="nav-item">
+    <span class="nav-icon">♙</span>
+    <span>Profile</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+
+
+<script>
+
+"use strict";
+
+// ============================================
+// KRIB — FIND A HOUSE
+// COMPLETE JAVASCRIPT
+// ============================================
+
+// STEP CONFIGURATION
+const panels = [...document.querySelectorAll(".step-panel")];
+const dots = [...document.querySelectorAll(".step-dot")];
+
+const stepNames = [
+  "Property type",
+  "Location",
+  "Timeline",
+  "Budget",
+  "Review"
+];
+
+let currentStep = 0;
+let isSavingRequest = false;
+let kribSession = null;
+
+const KRIB_FIND_HOUSE_FEE = 25000;
+
+// ============================================
+// CUSTOMER INFORMATION
+// ============================================
+
+const formData = {
+  propertyType: "",
+  otherProperty: "",
+  country: "Nigeria",
+  state: "",
+  lga: "",
+  specificLocation: "",
+  locationNotes: "",
+  urgency: "",
+  currency: "NGN",
+  minBudget: "",
+  maxBudget: ""
+};
+
+// ============================================
+// PAGE ELEMENTS
+// ============================================
+
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+const errorBox = document.getElementById("formError");
+
+function value(id) {
+  return document.getElementById(id).value.trim();
+}
+
+// ============================================
+// STEP NAVIGATION
+// ============================================
+
+function showStep(step) {
+  currentStep = step;
+
+  panels.forEach((panel, index) => {
+    panel.classList.toggle("active", index === step);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === step);
+    dot.classList.toggle("done", index < step);
+  });
+
+  document.getElementById("progressLabel").textContent =
+    stepNames[step];
+
+  document.getElementById("progressCount").textContent =
+    `Step ${step + 1} of 5`;
+
+  document.getElementById("progressFill").style.width =
+    `${((step + 1) / 5) * 100}%`;
+
+  backBtn.disabled = step === 0;
+
+  nextBtn.textContent =
+    step === 4
+      ? "Continue to Payment →"
+      : "Continue →";
+
+  clearError();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// ============================================
+// ERROR HANDLING
+// ============================================
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.classList.add("visible");
+}
+
+function clearError() {
+  errorBox.classList.remove("visible");
+}
+
+// ============================================
+// PROPERTY TYPE SELECTION
+// ============================================
+
+document
+  .querySelectorAll("#propertyOptions .option-card")
+  .forEach(card => {
+
+    card.addEventListener("click", () => {
+
+      document
+        .querySelectorAll("#propertyOptions .option-card")
+        .forEach(item => {
+          item.classList.remove("selected");
+        });
+
+      card.classList.add("selected");
+
+      formData.propertyType = card.dataset.value;
+
+      const otherGroup =
+        document.getElementById("otherPropertyGroup");
+
+      otherGroup.style.display =
+        formData.propertyType === "Other"
+          ? "block"
+          : "none";
+
+      clearError();
+    });
+
+  });
+
+// ============================================
+// URGENCY SELECTION
+// ============================================
+
+document
+  .querySelectorAll(".urgency-option")
+  .forEach(option => {
+
+    option.addEventListener("click", () => {
+
+      document
+        .querySelectorAll(".urgency-option")
+        .forEach(item => {
+          item.classList.remove("selected");
+        });
+
+      option.classList.add("selected");
+
+      formData.urgency = option.dataset.value;
+
+      clearError();
+    });
+
+  });
+
+// ============================================
+// CURRENCY
+// ============================================
+
+const currencySymbols = {
+  NGN: "₦",
+  USD: "$",
+  GBP: "£",
+  EUR: "€",
+  GHS: "₵",
+  Other: ""
+};
+
+document
+  .getElementById("currency")
+  .addEventListener("change", event => {
+
+    formData.currency = event.target.value;
+
+    const symbol =
+      currencySymbols[formData.currency] || "";
+
+    document.getElementById("currencySymbol").textContent =
+      symbol;
+
+    document.getElementById("currencySymbol2").textContent =
+      symbol;
+
+    clearError();
+  });
+
+// ============================================
+// NIGERIA LOCATION DATA
+// ============================================
+
+const nigeriaStates = [
+  "Abia", "Adamawa", "Akwa Ibom", "Anambra",
+  "Bauchi", "Bayelsa", "Benue", "Borno",
+  "Cross River", "Delta", "Ebonyi", "Edo",
+  "Ekiti", "Enugu", "Federal Capital Territory",
+  "Gombe", "Imo", "Jigawa", "Kaduna", "Kano",
+  "Katsina", "Kebbi", "Kogi", "Kwara",
+  "Lagos", "Nasarawa", "Niger", "Ogun",
+  "Ondo", "Osun", "Oyo", "Plateau",
+  "Rivers", "Sokoto", "Taraba", "Yobe",
+  "Zamfara"
+];
+
+const locationDatasetUrl =
+  "https://raw.githubusercontent.com/ayoolaowoilu/Nigeria-Locations-Dataset-2026-API/main/nigeria_locations.json";
+
+let nigeriaLocations = [];
+
+const stateSelect = document.getElementById("state");
+const lgaSelect = document.getElementById("lga");
+const lgaHelper = document.getElementById("lgaHelper");
+
+// ============================================
+// POPULATE SELECT ELEMENTS
+// ============================================
+
+function fillSelect(select, placeholder, values) {
+
+  select.innerHTML = "";
+
+  const firstOption = document.createElement("option");
+
+  firstOption.value = "";
+  firstOption.textContent = placeholder;
+
+  select.appendChild(firstOption);
+
+  values.forEach(item => {
+
+    const option = document.createElement("option");
+
+    option.value = item;
+    option.textContent = item;
+
+    select.appendChild(option);
+  });
+}
+
+fillSelect(
+  stateSelect,
+  "Select a state",
+  nigeriaStates
+);
+
+// ============================================
+// LOAD NIGERIA STATES AND LGAS
+// ============================================
+
+async function loadNigeriaLocations() {
+
+  try {
+
+    const response = await fetch(locationDatasetUrl);
+
+    if (!response.ok) {
+      throw new Error("Location dataset request failed");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.states)) {
+      throw new Error("Invalid location dataset");
+    }
+
+    nigeriaLocations = data.states;
+
+    lgaHelper.textContent =
+      "Select a state to view its Local Government Areas.";
+
+  } catch (error) {
+
+    console.warn(
+      "Could not load the complete Nigeria location dataset:",
+      error
+    );
+
+    lgaHelper.textContent =
+      "The full location list could not load. You can still enter your preferred area below.";
+  }
+}
+
+// ============================================
+// STATE SELECTION
+// ============================================
+
+stateSelect.addEventListener("change", () => {
+
+  const selectedState = stateSelect.value;
+
+  const stateRecord = nigeriaLocations.find(
+    item => item.name === selectedState
+  );
+
+  formData.state = selectedState;
+  formData.lga = "";
+
+  lgaSelect.value = "";
+
+  if (!selectedState) {
+
+    fillSelect(
+      lgaSelect,
+      "Select a state first",
+      []
+    );
+
+    lgaSelect.disabled = true;
+
+    lgaHelper.textContent =
+      "Choose a state to view its Local Government Areas.";
+
+    return;
+  }
+
+  if (!stateRecord || !Array.isArray(stateRecord.lgas)) {
+
+    fillSelect(
+      lgaSelect,
+      "Location list unavailable",
+      []
+    );
+
+    lgaSelect.disabled = true;
+
+    lgaHelper.textContent =
+      "The LGA list for this state is temporarily unavailable. Please use the preferred area field below.";
+
+    return;
+  }
+
+  const lgaNames = stateRecord.lgas.map(
+    item => item.name
+  );
+
+  fillSelect(
+    lgaSelect,
+    "Select an LGA",
+    lgaNames
+  );
+
+  lgaSelect.disabled = false;
+
+  lgaHelper.textContent =
+    `${lgaNames.length} Local Government Areas available in ${selectedState}.`;
+
+  clearError();
+});
+
+// ============================================
+// LGA SELECTION
+// ============================================
+
+lgaSelect.addEventListener("change", () => {
+
+  formData.lga = lgaSelect.value;
+
+  clearError();
+});
+
+// Load location information
+loadNigeriaLocations();
+
+// ============================================
+// VALIDATE EACH STAGE
+// ============================================
+
+function validateStep() {
+
+  clearError();
+
+  // STAGE 1 — PROPERTY TYPE
+
+  if (currentStep === 0) {
+
+    if (!formData.propertyType) {
+
+      showError(
+        "Please select the type of property you need."
+      );
+
+      return false;
+    }
+
+    if (formData.propertyType === "Other") {
+
+      formData.otherProperty = value("otherProperty");
+
+      if (!formData.otherProperty) {
+
+        showError(
+          "Please describe the property you are looking for."
+        );
+
+        return false;
+      }
+    }
+  }
+
+  // STAGE 2 — LOCATION
+
+  if (currentStep === 1) {
+
+    formData.country = value("country");
+    formData.state = value("state");
+    formData.lga = value("lga");
+
+    formData.specificLocation =
+      value("specificLocation");
+
+    formData.locationNotes =
+      value("locationNotes");
+
+    if (
+      !formData.country ||
+      !formData.state ||
+      !formData.lga
+    ) {
+
+      showError(
+        "Please select your state and Local Government Area."
+      );
+
+      return false;
+    }
+  }
+
+  // STAGE 3 — TIMELINE
+
+  if (currentStep === 2) {
+
+    if (!formData.urgency) {
+
+      showError(
+        "Please select when you need the property."
+      );
+
+      return false;
+    }
+  }
+
+  // STAGE 4 — BUDGET
+
+  if (currentStep === 3) {
+
+    formData.currency =
+      document.getElementById("currency").value;
+
+    formData.minBudget = value("minBudget");
+    formData.maxBudget = value("maxBudget");
+
+    const min = Number(formData.minBudget);
+    const max = Number(formData.maxBudget);
+
+    if (
+      !formData.minBudget ||
+      !formData.maxBudget ||
+      !Number.isFinite(min) ||
+      !Number.isFinite(max) ||
+      min <= 0 ||
+      max <= 0
+    ) {
+
+      showError(
+        "Please enter a valid minimum and maximum budget."
+      );
+
+      return false;
+    }
+
+    if (max < min) {
+
+      showError(
+        "Your maximum budget cannot be lower than your minimum budget."
+      );
+
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// ============================================
+// FORMAT BUDGET
+// ============================================
+
+function formatMoney(amount) {
+
+  const number = Number(amount).toLocaleString();
+
+  const symbol =
+    currencySymbols[formData.currency] ||
+    formData.currency + " ";
+
+  return symbol + number;
+}
+
+// ============================================
+// STAGE 5 — REVIEW CUSTOMER INFORMATION
+// ============================================
+
+function populateReview() {
+
+  document.getElementById("reviewProperty").textContent =
+    formData.propertyType === "Other"
+      ? formData.otherProperty
+      : formData.propertyType;
+
+  document.getElementById("reviewCountry").textContent =
+    formData.country;
+
+  document.getElementById("reviewState").textContent =
+    formData.state;
+
+  document.getElementById("reviewLga").textContent =
+    formData.lga;
+
+  document.getElementById("reviewSpecificLocation").textContent =
+    formData.specificLocation || "Not specified";
+
+  document.getElementById("reviewLocationNotes").textContent =
+    formData.locationNotes || "Not specified";
+
+  document.getElementById("reviewUrgency").textContent =
+    formData.urgency;
+
+  document.getElementById("reviewBudget").textContent =
+    formatMoney(formData.minBudget) +
+    " – " +
+    formatMoney(formData.maxBudget);
+}
+
+// ============================================
+// NEXT BUTTON
+// ============================================
+
+nextBtn.addEventListener("click", async () => {
+
+  if (isSavingRequest) return;
+
+  if (!validateStep()) return;
+
+  // Move through stages 1–4.
+  if (currentStep < 4) {
+
+    if (currentStep === 3) {
+      populateReview();
+    }
+
+    showStep(currentStep + 1);
+
+    return;
+  }
+
+  // Stage 5: save request and open payment page.
+  await submitRequest();
+});
+
+// ============================================
+// BACK BUTTON
+// ============================================
+
+backBtn.addEventListener("click", () => {
+
+  if (isSavingRequest) return;
+
+  if (currentStep > 0) {
+
+    showStep(currentStep - 1);
+  }
+});
+
+// ============================================
+// SUPABASE SESSION INITIALIZATION
+// ============================================
+
+async function initialiseFindHousePage() {
+
+  const client = window.kribSupabase;
+
+  if (!client) {
+
+    showError(
+      "KRIB could not connect to the database. Please refresh the page."
+    );
+
+    nextBtn.disabled = true;
+
+    return;
+  }
+
+  try {
+
+    const { data, error } =
+      await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+
+      window.location.replace("login.html");
+
+      return;
+    }
+
+    kribSession = data.session;
+
+  } catch (error) {
+
+    console.error(
+      "KRIB session check failed:",
+      error
+    );
+
+    showError(
+      "We could not verify your account. Please sign in again."
+    );
+
+    nextBtn.disabled = true;
+  }
+}
+
+// ============================================
+// SAVE REQUEST TO SUPABASE
+// ============================================
+
+async function submitRequest() {
+
+  if (isSavingRequest) return;
+
+  const client = window.kribSupabase;
+
+  if (!client) {
+
+    showError(
+      "Database connection is unavailable. Please refresh and try again."
+    );
+
+    return;
+  }
+
+  // Verify the user's session.
+  if (!kribSession) {
+
+    try {
+
+      const { data, error } =
+        await client.auth.getSession();
+
+      if (error) throw error;
+
+      kribSession = data.session;
+
+    } catch (error) {
+
+      console.error(
+        "KRIB session check failed:",
+        error
+      );
+    }
+  }
+
+  if (!kribSession) {
+
+    showError(
+      "Your session has expired. Please sign in again."
+    );
+
+    window.location.replace("login.html");
+
+    return;
+  }
+
+  // ==========================================
+  // COMPLETE CUSTOMER REQUEST DETAILS
+  // ==========================================
+
+  const requestDetails = {
+
+    property_type: formData.propertyType,
+
+    other_property_type:
+      formData.propertyType === "Other"
+        ? formData.otherProperty
+        : null,
+
+    location: {
+
+      country: formData.country,
+
+      state: formData.state,
+
+      lga: formData.lga,
+
+      preferred_area:
+        formData.specificLocation || null,
+
+      additional_details:
+        formData.locationNotes || null
+    },
+
+    urgency: formData.urgency,
+
+    budget: {
+
+      currency: formData.currency,
+
+      minimum: Number(formData.minBudget),
+
+      maximum: Number(formData.maxBudget)
+    },
+
+    service_fee: {
+
+      amount: KRIB_FIND_HOUSE_FEE,
+
+      currency: "NGN"
+    },
+
+    submitted_at: new Date().toISOString()
+  };
+
+  // ==========================================
+  // PREPARE BUTTON
+  // ==========================================
+
+  isSavingRequest = true;
+
+  nextBtn.disabled = true;
+  backBtn.disabled = true;
+
+  nextBtn.textContent = "Saving your request...";
+
+  clearError();
+
+  try {
+
+    // ========================================
+    // INSERT CUSTOMER REQUEST
+    // ========================================
+
+    const { data, error } = await client
+
+      .from("service_requests")
+
+      .insert({
+
+        user_id: kribSession.user.id,
+
+        request_type: "find_house",
+
+        request_details: requestDetails,
+
+        status: "pending",
+
+        payment_status: "unpaid",
+
+        ticket_id: null,
+
+        amount_paid: null
+
+      })
+
+      .select("id")
+
+      .single();
+
+    if (error) throw error;
+
+    if (!data || !data.id) {
+
+      throw new Error(
+        "The request was saved, but its reference could not be retrieved."
+      );
+    }
+
+    // ========================================
+    // SAVE REQUEST ID FOR PAYMENT PAGE
+    // ========================================
+
+    sessionStorage.setItem(
+      "krib_pending_request_id",
+      data.id
+    );
+
+    sessionStorage.setItem(
+      "krib_pending_request_type",
+      "find_house"
+    );
+
+    // ========================================
+    // REDIRECT TO PAYMENT PAGE
+    // ========================================
+
+    nextBtn.textContent = "Opening payment page...";
+
+    showToast(
+      "Your request has been saved. Redirecting to payment..."
+    );
+
+    // The payment page will use the saved request ID
+    // to retrieve the customer's complete request details.
+    window.location.assign("payment.html");
+
+  } catch (error) {
+
+    console.error(
+      "KRIB request submission failed:",
+      error
+    );
+
+    showError(
+      error.message ||
+      "We could not save your request. Please try again."
+    );
+
+    nextBtn.disabled = false;
+    backBtn.disabled = currentStep === 0;
+
+    nextBtn.textContent = "Try again →";
+
+    isSavingRequest = false;
+  }
+}
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  if (!toast) return;
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  }, 2800);
+}
+
+// ============================================
+// INITIALIZE PAGE
+// ============================================
+
+showStep(0);
+
+initialiseFindHousePage();
+
+</script>
+
+</body>
+</html>

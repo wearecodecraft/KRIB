@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <title>Notifications | KRIB</title>
+
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: #101116;
+      --surface-2: #15161d;
+      --gold: #f2bd4c;
+      --gold-dark: #d89520;
+      --gold-soft: #ffe09a;
+      --text: #f7f5f0;
+      --muted: #a8a8b1;
+      --dim: #777985;
+      --border: rgba(242,189,76,.16);
+      --danger: #e58a8a;
+      --green: #80cba0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(48,55,83,.28), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      padding-bottom: calc(105px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      width: 100%;
+      min-height: 76px;
+      padding: 16px 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.055);
+      background: rgba(8,9,13,.82);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(242,189,76,.6);
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .brand-tagline {
+      color: var(--dim);
+      font-size: 9px;
+      letter-spacing: 1.1px;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 680px;
+      margin: auto;
+      padding: 25px 18px 20px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 7vw, 31px);
+      letter-spacing: -.8px;
+      font-weight: 750;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 9px;
+      max-width: 440px;
+    }
+
+    .summary-card {
+      margin-top: 24px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background:
+        linear-gradient(120deg, rgba(242,189,76,.09), transparent 65%),
+        var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary-number {
+      font-size: 29px;
+      font-weight: 750;
+      margin-top: 5px;
+      color: var(--gold-soft);
+    }
+
+    .summary-note {
+      color: var(--dim);
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .mark-all {
+      border: 1px solid rgba(242,189,76,.35);
+      background: rgba(242,189,76,.08);
+      color: var(--gold);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .mark-all:active {
+      transform: scale(.97);
+    }
+
+    .inbox-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      margin-bottom: 14px;
+    }
+
+    .inbox-heading h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .inbox-heading span {
+      color: var(--dim);
+      font-size: 11px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn.active {
+      background: rgba(242,189,76,.12);
+      border-color: rgba(242,189,76,.48);
+      color: var(--gold-soft);
+    }
+
+    .notification-group {
+      margin-top: 26px;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .group-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(255,255,255,.07);
+    }
+
+    .notification {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 16px 13px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,.065);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #121319, #0e0f14);
+      position: relative;
+      transition: .2s;
+    }
+
+    .notification.unread {
+      border-color: rgba(242,189,76,.28);
+      background:
+        linear-gradient(120deg, rgba(242,189,76,.065), transparent 65%),
+        #111218;
+    }
+
+    .notification-icon {
+      flex-shrink: 0;
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      background: rgba(242,189,76,.1);
+      border: 1px solid rgba(242,189,76,.14);
+    }
+
+    .notification-icon.account {
+      background: rgba(111,145,208,.12);
+      border-color: rgba(111,145,208,.2);
+    }
+
+    .notification-icon.complete {
+      background: rgba(128,203,160,.1);
+      border-color: rgba(128,203,160,.2);
+    }
+
+    .notification-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notification-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notification-title {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .unread-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .notification-description {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+      margin-top: 5px;
+    }
+
+    .notification-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .notification-time {
+      color: var(--dim);
+      font-size: 10px;
+    }
+
+    .notification-action {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .notification-action:hover {
+      color: var(--gold-soft);
+    }
+
+    .notification-action:disabled {
+      color: var(--dim);
+      cursor: default;
+    }
+
+    .notification {
+      cursor: pointer;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 43px 18px;
+      border: 1px dashed rgba(242,189,76,.2);
+      border-radius: 15px;
+      margin-top: 22px;
+    }
+
+    .empty-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .empty-state p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      min-height: 77px;
+      padding: 10px 7px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(12,13,18,.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(242,189,76,.17);
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--dim);
+      font-size: 10px;
+      font-weight: 550;
+      transition: .2s;
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 24px;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(242,189,76,.5);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      bottom: calc(95px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 15px);
+      width: max-content;
+      max-width: calc(100% - 35px);
+      padding: 12px 17px;
+      background: #202127;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 700px) {
+      main {
+        padding-top: 38px;
+      }
+
+      .header {
+        padding-left: max(22px, calc((100% - 680px)/2));
+        padding-right: max(22px, calc((100% - 680px)/2));
+      }
+    }
+  
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div>
+
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Help"
+          onclick="showToast('Help centre will be available soon.')">?</button>
+        <button class="icon-button" aria-label="Open profile"
+          onclick="window.location.href='profile.html'">♙</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="eyebrow">Your activity</div>
+      <h1>Notifications</h1>
+      <p class="intro">
+        Important updates about your requests, property matches and
+        activity with KRIB.
+      </p>
+
+      <section class="summary-card">
+        <div>
+          <div class="summary-label">Unread notifications</div>
+          <div class="summary-number" id="unreadCount">—</div>
+          <div class="summary-note">Stay updated on your KRIB activity</div>
+        </div>
+
+        <button class="mark-all" id="markAllBtn">
+          ✓ Mark all as read
+        </button>
+      </section>
+
+      <div class="inbox-heading">
+        <h2>Your inbox</h2>
+        <span id="totalCount">Loading…</span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="unread">Unread</button>
+        <button class="filter-btn" data-filter="requests">Requests</button>
+        <button class="filter-btn" data-filter="account">Account</button>
+      </div>
+
+      <div id="notificationList" aria-live="polite">
+        <div class="notification-group" id="todayGroup" style="display:none">
+          <div class="group-title">Today</div>
+          <div id="todayNotifications"></div>
+        </div>
+        <div class="notification-group" id="earlierGroup" style="display:none">
+          <div class="group-title">Earlier</div>
+          <div id="earlierNotifications"></div>
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">♧</div>
+        <h3>No notifications found</h3>
+        <p>
+          There are no notifications in this category right now.
+          Check back later for updates.
+        </p>
+      </div>
+      <p id="pageStatus" role="status" style="color:var(--muted);font-size:11px;line-height:1.6;text-align:center;margin-top:18px;">Loading your notifications…</p>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="home.html" class="nav-item">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </a>
+
+      <a href="krib-my-requests.html" class="nav-item">
+        <span class="nav-icon">▤</span>
+        <span>My Requests</span>
+      </a>
+
+      <a href="notification.html" class="nav-item active">
+        <span class="nav-icon">♧</span>
+        <span>Notifications</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">♙</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://mkvrarkrmptuxvkvicfv.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_rvOQ7ayPrfRdk8IEXy0ouA_VKzgIRL0";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const filterButtons = [...document.querySelectorAll(".filter-btn")];
+    const unreadCount = document.getElementById("unreadCount");
+    const totalCount = document.getElementById("totalCount");
+    const emptyState = document.getElementById("emptyState");
+    const markAllBtn = document.getElementById("markAllBtn");
+    const pageStatus = document.getElementById("pageStatus");
+    const todayContainer = document.getElementById("todayNotifications");
+    const earlierContainer = document.getElementById("earlierNotifications");
+    const todayGroup = document.getElementById("todayGroup");
+    const earlierGroup = document.getElementById("earlierGroup");
+
+    let currentUser = null;
+    let notificationRows = [];
+    let activeFilter = "all";
+    let toastTimer;
+
+    const iconForType = (type) => {
+      const value = String(type || "").toLowerCase();
+      if (value.includes("payment")) return { icon: "₦", className: "complete", category: "account" };
+      if (value.includes("result") || value.includes("match")) return { icon: "✦", className: "", category: "requests" };
+      if (value.includes("request") || value.includes("ticket") || value.includes("verification") || value.includes("status")) {
+        return { icon: "⌂", className: "", category: "requests" };
+      }
+      return { icon: "♙", className: "account", category: "account" };
+    };
+
+    function relativeTime(value) {
+      if (!value) return "Recently";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Recently";
+      const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+      if (seconds < 60) return "Just now";
+      if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+      if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+      if (seconds < 604800) return `${Math.floor(seconds / 86400)}d ago`;
+      return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function updateCounts() {
+      const unread = notificationRows.filter(item => !item.is_read).length;
+      unreadCount.textContent = unread;
+      totalCount.textContent = `${notificationRows.length} ${notificationRows.length === 1 ? "notification" : "notifications"}`;
+      markAllBtn.disabled = unread === 0;
+      markAllBtn.style.opacity = unread === 0 ? ".5" : "1";
+    }
+
+    function createNotificationCard(item) {
+      const typeInfo = iconForType(item.notification_type);
+      const card = document.createElement("article");
+      card.className = `notification${item.is_read ? "" : " unread"}`;
+      card.dataset.category = typeInfo.category;
+      card.dataset.id = item.id;
+
+      const icon = document.createElement("div");
+      icon.className = `notification-icon ${typeInfo.className}`;
+      icon.textContent = typeInfo.icon;
+
+      const content = document.createElement("div");
+      content.className = "notification-content";
+
+      const top = document.createElement("div");
+      top.className = "notification-top";
+
+      const title = document.createElement("h3");
+      title.className = "notification-title";
+      title.textContent = item.title || "KRIB update";
+
+      if (!item.is_read) {
+        const dot = document.createElement("span");
+        dot.className = "unread-dot";
+        top.append(title, dot);
+      } else {
+        top.append(title);
+      }
+
+      const description = document.createElement("p");
+      description.className = "notification-description";
+      description.textContent = item.message || "";
+
+      const meta = document.createElement("div");
+      meta.className = "notification-meta";
+
+      const time = document.createElement("span");
+      time.className = "notification-time";
+      time.textContent = relativeTime(item.created_at);
+
+      const action = document.createElement("button");
+      action.className = "notification-action";
+      action.type = "button";
+      action.textContent = item.is_read ? "Read" : "Mark as read";
+      action.disabled = !!item.is_read;
+
+      action.addEventListener("click", async (event) => {
+        event.stopPropagation();
+        await markOneAsRead(item.id);
+      });
+
+      meta.append(time, action);
+      content.append(top, description, meta);
+      card.append(icon, content);
+
+      card.addEventListener("click", () => {
+        if (!item.is_read) markOneAsRead(item.id);
+      });
+
+      return card;
+    }
+
+    function renderNotifications() {
+      todayContainer.replaceChildren();
+      earlierContainer.replaceChildren();
+
+      const now = new Date();
+      const visible = notificationRows.filter(item => {
+        const typeInfo = iconForType(item.notification_type);
+        if (activeFilter === "unread") return !item.is_read;
+        if (activeFilter === "requests") return typeInfo.category === "requests";
+        if (activeFilter === "account") return typeInfo.category === "account";
+        return true;
+      });
+
+      visible.forEach(item => {
+        const created = item.created_at ? new Date(item.created_at) : now;
+        const sameDay = created.toDateString() === now.toDateString();
+        const card = createNotificationCard(item);
+        (sameDay ? todayContainer : earlierContainer).append(card);
+      });
+
+      todayGroup.style.display = todayContainer.children.length ? "block" : "none";
+      earlierGroup.style.display = earlierContainer.children.length ? "block" : "none";
+      emptyState.style.display = visible.length ? "none" : "block";
+      updateCounts();
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      filterButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === filter);
+      });
+      renderNotifications();
+    }
+
+    async function markOneAsRead(id) {
+      const item = notificationRows.find(row => String(row.id) === String(id));
+      if (!item || item.is_read) return;
+
+      const { error } = await supabaseClient
+        .from("notifications")
+        .update({ is_read: true })
+        .eq("id", id)
+        .eq("user_id", currentUser.id);
+
+      if (error) {
+        console.error("Could not mark notification as read:", error);
+        showToast("Could not update this notification. Please try again.");
+        return;
+      }
+
+      item.is_read = true;
+      renderNotifications();
+    }
+
+    async function markAllAsRead() {
+      const unreadIds = notificationRows.filter(item => !item.is_read).map(item => item.id);
+      if (!unreadIds.length) return;
+
+      markAllBtn.disabled = true;
+      const { error } = await supabaseClient
+        .from("notifications")
+        .update({ is_read: true })
+        .eq("user_id", currentUser.id)
+        .eq("is_read", false);
+
+      if (error) {
+        console.error("Could not mark all notifications as read:", error);
+        showToast("Could not update notifications. Please try again.");
+        markAllBtn.disabled = false;
+        return;
+      }
+
+      notificationRows.forEach(item => { item.is_read = true; });
+      renderNotifications();
+      showToast("All notifications marked as read.");
+    }
+
+    async function loadNotifications() {
+      pageStatus.textContent = "Loading your notifications…";
+      const { data, error } = await supabaseClient
+        .from("notifications")
+        .select("id,title,message,notification_type,is_read,created_at")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Notifications query failed:", error);
+        pageStatus.textContent = "We couldn't load your notifications. Check your notifications table permissions (RLS) and try again.";
+        showToast("Unable to load notifications.");
+        return;
+      }
+
+      notificationRows = data || [];
+      pageStatus.textContent = "";
+      renderNotifications();
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => applyFilter(button.dataset.filter));
+    });
+
+    markAllBtn.addEventListener("click", markAllAsRead);
+
+    async function initializeNotifications() {
+      if (!window.supabase) {
+        pageStatus.textContent = "The Supabase library could not be loaded. Refresh the page to try again.";
+        return;
+      }
+
+      const { data: { user }, error } = await supabaseClient.auth.getUser();
+      if (error || !user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = user;
+      await loadNotifications();
+    }
+
+    initializeNotifications();
+  </script>
+</body>
+</html>
+
+</body>
+</html>

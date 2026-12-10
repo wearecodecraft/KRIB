@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>KRIB | My Requests</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#07090e;--panel:#11141d;--gold:#e9b949;--gold2:#ffda78;--white:#f7f5f0;--muted:#a6a5ad;--line:rgba(220,177,88,.34)}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--bg);scroll-behavior:smooth}body{width:100%;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 78% 8%,#17213a 0,transparent 28%),radial-gradient(ellipse at 0% 60%,#15100a 0,transparent 25%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom))}button{font:inherit}.app-shell{width:100%;max-width:none;margin:0 auto;padding:13px 14px 30px}.topbar{height:61px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand-mark{width:43px;height:43px;color:var(--gold);filter:drop-shadow(0 0 10px #c18b2c55)}.brand-name{font:800 25px/1 'Manrope',sans-serif;letter-spacing:3px;color:var(--gold2)}.brand-tag{font-size:10px;letter-spacing:.5px;color:#e5e0d6;margin-top:5px}.top-actions{display:flex;gap:9px}.icon-btn{width:41px;height:41px;border:1px solid #ffffff20;border-radius:50%;display:grid;place-items:center;background:#11151f;color:#f4f1eb;position:relative}.icon-btn svg{width:21px;height:21px}.notification-dot{position:absolute;right:8px;top:7px;width:8px;height:8px;border-radius:50%;background:#f04444;border:1px solid var(--bg)}
+.eyebrow{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;color:var(--gold2);font-weight:700;margin:0 0 9px}h1{font:800 32px/1.15 'Manrope',sans-serif;letter-spacing:-.8px}h1 span{color:var(--gold2)}.intro{font-size:13px;color:var(--muted);line-height:1.55;margin:9px 0 22px;max-width:350px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:27px}.summary-card{min-width:0;padding:14px 11px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(145deg,#171b26,#0d1018);box-shadow:0 9px 22px #0005}.summary-number{font:800 24px/1 'Manrope',sans-serif;color:var(--gold2)}.summary-label{font-size:10px;color:var(--muted);margin-top:7px;white-space:nowrap}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 1px 13px}.section-head h2{font:800 19px 'Manrope',sans-serif}.section-hint{font-size:11px;color:var(--muted)}.filters{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 14px;margin-bottom:2px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid #ffffff20;border-radius:30px;padding:9px 16px;background:#11141d;color:#b9b8c0;font-size:11px;font-weight:650}.filter.active{background:linear-gradient(135deg,#ffdc79,#c58a25);border-color:#f4c65f;color:#17120a;box-shadow:0 4px 15px #d9a23a35}
+.request-list{display:grid;gap:14px}.request-card{position:relative;overflow:hidden;border:1px solid #b98a456e;border-radius:21px;background:linear-gradient(120deg,#171923 0%,#0c1019 65%,#151a25 100%);box-shadow:0 14px 32px #0008,inset 0 1px #ffffff12;padding:16px}.request-card:after{content:'';position:absolute;right:-80px;bottom:-105px;width:210px;height:125px;border:1px solid #d9a83d30;border-radius:50%;transform:rotate(-13deg);pointer-events:none}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;position:relative;z-index:1}.service{display:flex;align-items:center;gap:10px;min-width:0}.service-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(145deg,#8b5c123d,#32220d55);border:1px solid #d7a13a70}.service-icon svg{width:22px;height:22px}.service-title{font:700 13px/1.3 'Manrope',sans-serif}.ticket-id{font-size:10px;color:var(--muted);margin-top:4px}.ticket-id strong{color:#e9d7ae;letter-spacing:.3px}.status{display:inline-flex;align-items:center;gap:6px;border:1px solid #b9873f88;background:#211b10;color:#f4e6c3;border-radius:30px;padding:7px 9px;font-size:9px;font-weight:700;white-space:nowrap}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px currentColor}.status.open{color:#a9c5ff;background:#142039;border-color:#5375ae77}.status.strong{color:#ffdc79}.status.done{color:#8de0ae;background:#10271d;border-color:#438b6177}.status.closed{color:#aaaab2;background:#202127;border-color:#77778355}.meta{display:flex;justify-content:space-between;gap:8px;margin:15px 0 13px;color:var(--muted);font-size:10px;position:relative;z-index:1}.meta strong{color:#e7e1d5;font-weight:600}.progress-label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;margin-bottom:7px;position:relative;z-index:1}.progress-label strong{color:var(--gold2)}.progress-track{height:5px;border-radius:9px;background:#30313a;overflow:hidden;position:relative;z-index:1}.progress-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#bd801e,#ffe18a);box-shadow:0 0 10px #e9b94966}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;position:relative;z-index:1}.updated{font-size:10px;color:#92919b}.view-btn{border:1px solid #d7a13a99;border-radius:30px;padding:8px 12px;background:#b982211c;color:var(--gold2);font-size:10px;font-weight:700;display:flex;align-items:center;gap:7px}.view-btn svg{width:13px;height:13px}.empty{display:none;text-align:center;border:1px dashed #d7a13a66;border-radius:17px;padding:25px;color:var(--muted);font-size:12px;margin-top:8px}.new-request{width:100%;margin-top:24px;border:1px solid #d7a13a99;border-radius:16px;padding:14px;background:linear-gradient(110deg,#f6d16d,#d49a2d);color:#17120a;font:800 13px 'Manrope',sans-serif;box-shadow:0 8px 22px #d9a23a22}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:none;z-index:1000;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 5px calc(7px + env(safe-area-inset-bottom));border:1px solid #ffffff24;border-bottom:0;border-radius:22px 22px 0 0;background:rgba(10,13,22,.96);backdrop-filter:blur(18px);box-shadow:0 -12px 35px #000a,inset 0 1px #ffffff10}.nav-item{min-height:59px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#aaa9b3;text-decoration:none;font-size:10px;position:relative}.nav-item svg{width:21px;height:21px;stroke-width:1.7}.nav-item.active{color:var(--gold2)}.nav-item.active:after{content:'';position:absolute;bottom:-7px;width:55%;height:3px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#f8d875,#c58b29);box-shadow:0 0 12px #e7b64b66}.nav-item.active svg{color:var(--gold2)}.toast{position:fixed;z-index:1200;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:11px 15px;border:1px solid #d7a13a88;border-radius:12px;background:#171923;color:#ffe6ad;font-size:11px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+<body>
+<main class="app-shell">
+<header class="topbar">
+  <a class="brand" href="home.html" aria-label="KRIB home"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></a>
+  <div class="top-actions">
+    <button class="icon-btn" aria-label="Notifications" onclick="notify('Notifications will appear here')"><span class="notification-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+    <button class="icon-btn" aria-label="Profile" onclick="notify('Profile page will be connected next')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg></button>
+  </div>
+</header>
+<section>
+  <div class="eyebrow">Your KRIB activity</div>
+  <h1>My <span>Requests</span></h1>
+  <p class="intro">Keep track of your property searches and verification requests, all in one place.</p>
+</section>
+<section class="summary" aria-label="Request summary">
+  <div class="summary-card"><div class="summary-number" id="activeCount">2</div><div class="summary-label">Awaiting review</div></div>
+  <div class="summary-card"><div class="summary-number" id="doneCount">1</div><div class="summary-label">Verified payments</div></div>
+  <div class="summary-card"><div class="summary-number" id="totalCount">4</div><div class="summary-label">Total submissions</div></div>
+</section>
+<div class="section-head"><h2>All requests</h2><span class="section-hint">Track your progress</span></div>
+<div class="filters" role="tablist" aria-label="Filter requests">
+  <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+  <button class="filter" data-filter="active" role="tab" aria-selected="false">Active</button>
+  <button class="filter" data-filter="done" role="tab" aria-selected="false">Completed</button>
+  <button class="filter" data-filter="closed" role="tab" aria-selected="false">Closed</button>
+</div>
+<section class="request-list" id="requestList" aria-live="polite"></section>
+<div class="empty" id="emptyState" style="display:block">Loading your payment submissions...</div>
+<button class="new-request" id="newRequestButton" type="button">＋ &nbsp; Create a new request</button>
+</main>
+ <nav class="bottom-nav">
+      <a href="home.html" class="nav-item">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </a>
+
+      <a href="krib-my-requests.html" class="nav-item active">
+        <span class="nav-icon">▤</span>
+        <span>My Requests</span>
+      </a>
+
+      <a href="notification.html" class="nav-item ">
+        <span class="nav-icon">♧</span>
+        <span>Notifications</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">♙</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const requestList = $("requestList");
+  const emptyState = $("emptyState");
+  const filterButtons = [...document.querySelectorAll(".filter")];
+  let submissions = [];
+  let currentFilter = "all";
+  let toastTimeout;
+  function notify(message) {
+    const el = $("toast"); el.textContent = message; el.classList.add("show");
+    clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove("show"), 2300);
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"\']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "\'":"&#39;" }[ch]));
+  }
+  function formatDate(value) {
+    if (!value) return "Date unavailable";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString("en-NG", { day:"numeric", month:"short", year:"numeric" });
+  }
+  function formatNaira(value) {
+    const amount = Number(value);
+    return Number.isFinite(amount) ? new Intl.NumberFormat("en-NG", { style:"currency", currency:"NGN", maximumFractionDigits:0 }).format(amount) : "Not available";
+  }
+  function requestTitle(row) {
+    const type = String(row.request_type || "").toLowerCase();
+    if (type === "find_house") return "Find a House for Me";
+    if (type === "verify_house") return "Property Verification";
+    return (row.request_type || "Service request").replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function detailText(value) {
+    if (!value) return "Request details were not supplied.";
+    if (typeof value === "string") return value;
+    if (typeof value === "object") return Object.entries(value).map(([key,val]) => `${key.replace(/[_-]+/g," ")}: ${Array.isArray(val) ? val.join(", ") : (typeof val === "object" && val !== null ? JSON.stringify(val) : val)}`).join("\n");
+    return String(value);
+  }
+  function paymentState(row) {
+    const state = String(row.status || "pending").toLowerCase();
+    if (state === "approved" || state === "verified" || state === "paid") return { label:"Payment Verified", css:"done", filter:"done", percent:100, note:"Your payment has been verified by KRIB." };
+    if (state === "rejected" || state === "declined" || state === "failed") return { label:"Payment Declined", css:"closed", filter:"closed", percent:0, note:"Please contact KRIB for the next step." };
+    if (state === "under_review" || state === "reviewing") return { label:"Under Review", css:"strong", filter:"active", percent:35, note:"Your payment is being reviewed by KRIB." };
+    return { label:"Awaiting Review", css:"open", filter:"active", percent:15, note:"Your payment submission has been received and is awaiting admin review." };
+  }
+  function render() {
+    const filtered = submissions.filter(row => { const state = paymentState(row).filter; return currentFilter === "all" || state === currentFilter; });
+    $("activeCount").textContent = submissions.filter(row => ["active"].includes(paymentState(row).filter)).length;
+    $("doneCount").textContent = submissions.filter(row => paymentState(row).filter === "done").length;
+    $("totalCount").textContent = submissions.length;
+    requestList.innerHTML = filtered.map(row => {
+      const state = paymentState(row);
+      const details = detailText(row.request_details);
+      const shortId = String(row.id || "").slice(0, 8).toUpperCase();
+      const amount = row.amount_declared ?? row.amount_expected;
+      return `<article class="request-card">
+        <div class="card-top"><div class="service"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></div><div><div class="service-title">${escapeHtml(requestTitle(row))}</div><div class="ticket-id">Submission ID: <strong>#${escapeHtml(shortId || "PENDING")}</strong></div></div></div><span class="status ${state.css}">${state.label}</span></div>
+        <div class="meta"><span>Submitted: <strong>${escapeHtml(formatDate(row.created_at))}</strong></span><span>${escapeHtml(formatNaira(amount))}</span></div>
+        <div class="progress-label"><span>Payment status</span><strong>${state.percent}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${state.percent}%"></div></div>
+        <div class="card-bottom"><span class="updated">${state.note}</span><button class="view-btn" type="button" data-details-id="${escapeHtml(row.id)}">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      </article>`;
+    }).join("");
+    emptyState.style.display = filtered.length ? "none" : "block";
+    emptyState.textContent = submissions.length ? "There are no submissions in this category yet." : "You have not submitted any payment details yet. Once you submit payment for a request, it will appear here.";
+  }
+  filterButtons.forEach(button => button.addEventListener("click", () => {
+    filterButtons.forEach(item => { item.classList.remove("active"); item.setAttribute("aria-selected","false"); });
+    button.classList.add("active"); button.setAttribute("aria-selected","true"); currentFilter = button.dataset.filter; render();
+  }));
+  requestList.addEventListener("click", event => {
+    const button = event.target.closest("[data-details-id]"); if (!button) return;
+    const row = submissions.find(item => String(item.id) === button.dataset.detailsId); if (!row) return;
+    const state = paymentState(row);
+    const message = `${requestTitle(row)}\nSubmission: ${row.id}\nPayment status: ${state.label}\nAmount declared: ${formatNaira(row.amount_declared)}\nExpected amount: ${formatNaira(row.amount_expected)}\nPayment reference: ${row.payment_reference || "Not supplied"}\nSender name: ${row.sender_name || "Not supplied"}\nTransfer date: ${row.transfer_date || "Not supplied"}\nSubmitted: ${formatDate(row.created_at)}\n\nRequest details:\n${detailText(row.request_details)}`;
+    window.alert(message);
+  });
+  async function initialize() {
+    const supabase = window.kribSupabase;
+    if (!supabase) { emptyState.textContent = "KRIB could not connect to Supabase. Check supabase-config.js."; emptyState.style.display = "block"; return; }
+    const { data:{ session }, error:sessionError } = await supabase.auth.getSession();
+    if (sessionError || !session) { window.location.href = "login.html"; return; }
+    const { data, error } = await supabase.from("krib_pending_submissions").select("id,user_id,request_id,request_type,request_details,amount_expected,amount_declared,payment_reference,sender_name,transfer_date,status,created_at").eq("user_id", session.user.id).order("created_at", { ascending:false });
+    if (error) { console.error("KRIB My Requests:", error); emptyState.textContent = "Your payment submissions could not be loaded: " + error.message; emptyState.style.display = "block"; return; }
+    submissions = data || []; render();
+  }
+  $("newRequestButton")?.addEventListener("click", () => { window.location.href = "krib-home.html"; });
+  initialize().catch(error => { console.error(error); emptyState.textContent = "Something went wrong while loading your submissions."; emptyState.style.display = "block"; });
+})();
+</script>
+</body>
+</html>

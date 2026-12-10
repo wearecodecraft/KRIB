@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Verify This House Payment | KRIB</title>
+  <style>
+    :root {
+      --bg:#090909; --panel:#121212; --panel2:#181818; --line:#292929;
+      --gold:#d6ad55; --goldLight:#f0d58f; --text:#f5f2eb;
+      --muted:#a7a29a; --danger:#ff7777; --success:#72d6a0; --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    .page{width:min(100% - 32px,760px);margin:0 auto;padding:28px 0 56px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+    .brand{font-size:23px;font-weight:850;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}
+    .secure{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}
+    .secure i{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px}
+    h1{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-1.2px}
+    .intro{color:var(--muted);line-height:1.65;margin:0 0 25px;font-size:14px}
+    .amount-card{border:1px solid rgba(214,173,85,.38);border-radius:var(--radius);background:linear-gradient(135deg,#211b10,#15130f 70%);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .amount-label{color:#c5b99f;font-size:12px;margin-bottom:8px}
+    .amount{font-size:clamp(28px,7vw,38px);font-weight:850;letter-spacing:-1px;color:var(--goldLight)}
+    .fixed-tag{border:1px solid rgba(214,173,85,.45);border-radius:999px;padding:7px 11px;color:var(--goldLight);font-size:11px;white-space:nowrap}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0}
+    .section-head{display:flex;align-items:center;gap:10px;margin-bottom:17px}
+    .step{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:rgba(214,173,85,.13);color:var(--gold);font-size:12px;font-weight:800}
+    h2{margin:0;font-size:16px}
+    .bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .bank-field{background:var(--panel2);border:1px solid #292929;border-radius:12px;padding:14px;min-width:0}
+    .bank-field.full{grid-column:1/-1}
+    .field-label{color:var(--muted);font-size:11px;margin-bottom:7px}
+    .field-value{font-size:15px;font-weight:750;overflow-wrap:anywhere}
+    .account-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .copy-btn{border:1px solid rgba(214,173,85,.45);background:transparent;color:var(--goldLight);border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}
+    .notice{margin-top:14px;padding:12px 13px;border-radius:10px;background:rgba(214,173,85,.08);color:#d7c69e;font-size:12px;line-height:1.55}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    label{display:block;color:#d8d2c7;font-size:12px;font-weight:650;margin:0 0 8px}
+    input{width:100%;background:#0c0c0c;color:var(--text);border:1px solid #333;border-radius:10px;padding:13px 14px;outline:none;transition:border .2s}
+    input:focus{border-color:var(--gold)}
+    input[type=file]{padding:11px;font-size:12px}
+    input[type=file]::file-selector-button{background:#292216;color:var(--goldLight);border:0;border-radius:7px;padding:8px 10px;margin-right:10px;cursor:pointer}
+    .hint{color:var(--muted);font-size:11px;margin-top:7px;line-height:1.45}
+    .checkline{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.5;margin:17px 0 2px}
+    .checkline input{width:16px;height:16px;accent-color:var(--gold);flex:0 0 auto;margin:1px 0 0}
+    .submit{width:100%;border:0;border-radius:11px;padding:15px 18px;margin-top:18px;background:var(--gold);color:#15110a;font-weight:850;cursor:pointer;transition:opacity .2s}
+    .submit:hover{opacity:.9}.submit:disabled{opacity:.45;cursor:not-allowed}
+    .status{display:none;border-radius:11px;padding:13px 14px;margin-top:15px;font-size:13px;line-height:1.5}
+    .status.show{display:block}.status.error{color:#ffc1c1;background:rgba(255,90,90,.1);border:1px solid rgba(255,90,90,.25)}
+    .status.info{color:#e7d5a7;background:rgba(214,173,85,.09);border:1px solid rgba(214,173,85,.2)}
+    .smallprint{color:#77736c;font-size:11px;line-height:1.6;text-align:center;margin:22px 10px 0}
+    .hidden{display:none!important}
+    .success-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+    .success-overlay.show{display:flex}
+    .success-modal{width:min(100%,430px);padding:32px 25px;border:1px solid rgba(214,173,85,.35);border-radius:20px;background:linear-gradient(145deg,#19170f,#101010 72%);text-align:center;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+    .spinner{width:54px;height:54px;margin:0 auto 21px;border:4px solid rgba(214,173,85,.18);border-top-color:var(--gold);border-right-color:var(--goldLight);border-radius:50%;animation:spin .85s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .success-modal h2{font-size:21px;margin-bottom:10px;color:var(--goldLight)}
+    .success-modal p{color:var(--muted);font-size:13px;line-height:1.7}
+    .countdown{display:inline-block;margin-top:18px;padding:8px 12px;border:1px solid rgba(214,173,85,.25);border-radius:999px;color:var(--goldLight);font-size:11px}
+    @media(max-width:560px){.page{width:min(100% - 24px,760px);padding-top:20px}.card{padding:17px}.bank-grid,.form-grid{grid-template-columns:1fr}.bank-field.full,.field.full{grid-column:auto}.amount-card{padding:18px}}
+    @media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}}
+  
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div>
+      <div class="secure"><i></i> Secure payment submission</div>
+    </header>
+
+    <p class="eyebrow">House verification service</p>
+    <h1>Complete your payment</h1>
+    <p class="intro">Transfer the verification fee to the KRIB account below, then submit your transfer details and proof of payment. Your submission will be reviewed by the KRIB team.</p>
+
+    <section class="amount-card">
+      <div>
+        <div class="amount-label">Service fee · Verify This House</div>
+        <div class="amount" id="feeAmount">₦10,000</div>
+      </div>
+      <div class="fixed-tag">One-time payment</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div class="step">1</div><h2>Transfer to this account</h2></div>
+      <div class="bank-grid">
+        <div class="bank-field"><div class="field-label">Bank</div><div class="field-value">Moniepoint</div></div>
+        <div class="bank-field"><div class="field-label">Account name</div><div class="field-value">KRIBS GOLBAL</div></div>
+        <div class="bank-field full">
+          <div class="field-label">Account number</div>
+          <div class="account-row"><div class="field-value" id="accountNumber">9123456981</div><button class="copy-btn" type="button" id="copyAccount">Copy number</button></div>
+        </div>
+      </div>
+      <div class="notice">Please confirm the account name and number in your banking app before transferring. Your KRIB request will only become active after the payment has been reviewed and approved.</div>
+    </section>
+
+    <form class="card" id="paymentForm">
+      <div class="section-head"><div class="step">2</div><h2>Submit transfer details</h2></div>
+      <div class="form-grid">
+        <div class="field"><label for="senderName">Sender's full name *</label><input id="senderName" autocomplete="name" required maxlength="120" placeholder="Name used for the transfer"></div>
+        <div class="field"><label for="transferDate">Date of transfer *</label><input id="transferDate" type="date" required></div>
+        <div class="field"><label for="paymentReference">Transfer reference / session ID *</label><input id="paymentReference" required maxlength="120" placeholder="Enter your bank transfer reference"></div>
+        <div class="field"><label for="amountPaid">Amount transferred (₦) *</label><input id="amountPaid" type="number" min="1" step="0.01" required placeholder="10000"><div class="hint">Enter the amount you actually transferred. KRIB personnel will verify it.</div></div>
+        <div class="field full"><label for="proof">Upload proof of payment *</label><input id="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><div class="hint">Accepted: JPG, PNG, WEBP or PDF. Maximum file size: 10MB.</div></div>
+      </div>
+      <label class="checkline"><input id="confirmTransfer" type="checkbox" required><span>I confirm that I have made the bank transfer and that the details submitted above are accurate.</span></label>
+      <button class="submit" id="submitPayment" type="submit">Submit payment for review</button>
+      <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+    </form>
+
+    <section class="card hidden" id="existingPayment">
+      <div class="section-head"><div class="step">!</div><h2>Payment already submitted</h2></div>
+      <p class="intro" id="existingPaymentText" style="margin:0"></p>
+    </section>
+    <p class="smallprint">Submitting this form does not mean your payment has been approved. KRIB personnel must verify and approve the payment before your official request and ticket are created.</p>
+  </main>
+
+  <div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-modal">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="successTitle">Payment submitted successfully</h2>
+      <p>Your payment details and proof have been received. Your submission is now awaiting KRIB review. Please keep this page open while we take you back to your requests.</p>
+      <div class="countdown">Redirecting in <strong id="countdown">35</strong> seconds</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const EXPECTED_AMOUNT = 10000;
+      const BUCKET = "krib-verification-documents";
+      const MAX_FILE_SIZE = 10 * 1024 * 1024;
+      const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+      const PENDING_ID_KEY = "krib_pending_submission_id";
+      const $ = (id) => document.getElementById(id);
+
+      const form = $("paymentForm");
+      const submitButton = $("submitPayment");
+      const statusBox = $("statusMessage");
+      let currentUser = null;
+      let pendingSubmission = null;
+
+      function showStatus(message, type) {
+        statusBox.textContent = message;
+        statusBox.className = "status show " + type;
+      }
+
+      function setBusy(busy) {
+        submitButton.disabled = busy;
+        submitButton.textContent = busy ? "Submitting..." : "Submit payment for review";
+      }
+
+      function formatNaira(value) {
+        return new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",maximumFractionDigits:0}).format(value);
+      }
+
+      async function initialize() {
+        const supabase = window.kribSupabase;
+        if (!supabase) {
+          showStatus("Supabase could not be initialized. Check that supabase-config.js loads correctly.", "error");
+          submitButton.disabled = true;
+          return;
+        }
+
+        const {data:{session},error:sessionError} = await supabase.auth.getSession();
+        if (sessionError || !session) {
+          window.location.href = "login.html";
+          return;
+        }
+        currentUser = session.user;
+
+        const pendingId = sessionStorage.getItem(PENDING_ID_KEY);
+        if (!pendingId) {
+          showStatus("No unpaid house-verification submission was found. Please return to Verify This House and submit the property details first.", "error");
+          form.classList.add("hidden");
+          return;
+        }
+
+        const {data:submission,error} = await supabase
+          .from("krib_pending_submissions")
+          .select("id,user_id,request_type,request_details,status,created_at")
+          .eq("id", pendingId)
+          .eq("user_id", currentUser.id)
+          .maybeSingle();
+
+        if (error || !submission) {
+          console.error("Pending KRIB submission lookup:", error);
+          showStatus("We could not find your pending house-verification submission. Please return to the verification form or contact KRIB.", "error");
+          form.classList.add("hidden");
+          return;
+        }
+
+        if (submission.request_type !== "verify_house") {
+          showStatus("This payment page is only for Verify This House submissions.", "error");
+          form.classList.add("hidden");
+          return;
+        }
+
+        pendingSubmission = submission;
+
+        if (["pending","under_review","approved"].includes(submission.status)) {
+          const label = submission.status === "approved" ? "approved" : submission.status === "under_review" ? "under review" : "submitted and awaiting review";
+          $("existingPaymentText").textContent = "Your payment has already been " + label + ". You do not need to submit another payment. Please check My Requests for updates.";
+          $("existingPayment").classList.remove("hidden");
+          form.classList.add("hidden");
+          return;
+        }
+
+        if (submission.status !== "awaiting_payment") {
+          showStatus("This submission is not currently awaiting payment. Please contact KRIB if you believe this is an error.", "error");
+          form.classList.add("hidden");
+          return;
+        }
+
+        $("amountPaid").value = String(EXPECTED_AMOUNT);
+      }
+
+      $("copyAccount").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("accountNumber").textContent.trim());
+          $("copyAccount").textContent = "Copied!";
+          setTimeout(() => $("copyAccount").textContent = "Copy number", 1600);
+        } catch {
+          showStatus("Copy was unavailable. Please copy the account number manually.", "info");
+        }
+      });
+
+      function showSuccessAndRedirect() {
+        const overlay = $("successOverlay");
+        overlay.classList.add("show");
+        document.body.style.overflow = "hidden";
+        let remaining = 35;
+        $("countdown").textContent = remaining;
+        const interval = setInterval(() => {
+          remaining -= 1;
+          $("countdown").textContent = remaining;
+          if (remaining <= 0) {
+            clearInterval(interval);
+            window.location.href = "krib-my-requests.html";
+          }
+        }, 1000);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const supabase = window.kribSupabase;
+        if (!supabase || !currentUser || !pendingSubmission) return;
+
+        const senderName = $("senderName").value.trim();
+        const transferDate = $("transferDate").value;
+        const paymentReference = $("paymentReference").value.trim();
+        const amountDeclared = Number($("amountPaid").value);
+        const file = $("proof").files[0];
+
+        if (!senderName || !transferDate || !paymentReference || !Number.isFinite(amountDeclared) || amountDeclared <= 0 || !file) {
+          showStatus("Please complete all required fields and attach your payment proof.", "error");
+          return;
+        }
+        if (amountDeclared !== EXPECTED_AMOUNT) {
+          showStatus("The expected house-verification fee is " + formatNaira(EXPECTED_AMOUNT) + ". Please check the amount you entered.", "error");
+          return;
+        }
+        if (!ALLOWED_TYPES.includes(file.type)) {
+          showStatus("Please upload a JPG, PNG, WEBP or PDF file.", "error");
+          return;
+        }
+        if (file.size > MAX_FILE_SIZE) {
+          showStatus("Your proof file is larger than 10MB. Please choose a smaller file.", "error");
+          return;
+        }
+        if (!$("confirmTransfer").checked) {
+          showStatus("Please confirm that you have made the transfer.", "error");
+          return;
+        }
+
+        setBusy(true);
+        showStatus("Uploading your proof of payment...", "info");
+
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath = currentUser.id + "/" + pendingSubmission.id + "/" + Date.now() + "_" + safeName;
+        let uploadedFile = false;
+
+        try {
+          const {error:uploadError} = await supabase.storage.from(BUCKET).upload(filePath, file, {
+            cacheControl:"3600", upsert:false, contentType:file.type
+          });
+          if (uploadError) throw new Error("Proof upload failed: " + uploadError.message);
+          uploadedFile = true;
+
+          showStatus("Proof uploaded. Saving your payment submission...", "info");
+
+          const updateData = {
+            amount_expected: EXPECTED_AMOUNT,
+            amount_declared: amountDeclared,
+            payment_method: "bank_transfer",
+            payment_reference: paymentReference,
+            sender_name: senderName,
+            transfer_date: transferDate,
+            proof_file_path: filePath,
+            status: "pending"
+          };
+
+          const {data:updated,error:updateError} = await supabase
+            .from("krib_pending_submissions")
+            .update(updateData)
+            .eq("id", pendingSubmission.id)
+            .eq("user_id", currentUser.id)
+            .eq("status", "awaiting_payment")
+            .select("id")
+            .maybeSingle();
+
+          if (updateError) throw new Error("Payment details could not be saved: " + updateError.message);
+          if (!updated) throw new Error("Your payment details were not saved. The submission may no longer be awaiting payment, or its customer update permission is missing.");
+
+          $("paymentForm").reset();
+          form.querySelectorAll("input").forEach((input) => input.disabled = true);
+          submitButton.textContent = "Payment submitted";
+          showSuccessAndRedirect();
+
+        } catch (error) {
+          console.error("KRIB Verify This House payment:", error);
+          if (uploadedFile) {
+            const {error:removeError} = await supabase.storage.from(BUCKET).remove([filePath]);
+            if (removeError) console.error("Could not remove unused proof file:", removeError);
+          }
+          showStatus(error.message || "Something went wrong while submitting your payment. Please try again.", "error");
+          setBusy(false);
+        }
+      });
+
+      initialize().catch((error) => {
+        console.error("KRIB payment initialization:", error);
+        showStatus("The payment page could not finish loading. Refresh the page and try again.", "error");
+      });
+    })();
+  </script>
+</body>
+</html>
