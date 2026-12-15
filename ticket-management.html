@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>Ticket Management | KRIB</title>
+<style>
+:root{--bg:#08090d;--surface:#101116;--surface2:#15161d;--gold:#f2bd4c;--gold-dark:#d89520;--gold-soft:#ffe09a;--text:#f7f5f0;--muted:#a8a8b1;--dim:#777985;--border:rgba(242,189,76,.16);--green:#80cba0;--blue:#8db8ef;--red:#e49a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(48,55,83,.28),transparent 48%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;width:100%;padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.header{min-height:76px;padding:16px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.055);background:rgba(8,9,13,.82)}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:35px;height:35px;border:1px solid rgba(242,189,76,.6);border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:18px;font-weight:800}.brand-name{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--gold)}.brand-tagline{color:var(--dim);font-size:9px;letter-spacing:1.1px;margin-top:3px}.header-actions{display:flex;gap:9px}.icon-button{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--gold);display:grid;place-items:center;font-size:17px}
+main{width:100%;max-width:680px;margin:auto;padding:25px 18px 25px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}h1{font-size:clamp(25px,7vw,31px);letter-spacing:-.8px;font-weight:750}.intro{color:var(--muted);font-size:13px;line-height:1.7;margin-top:9px;max-width:460px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:23px}.summary-card{padding:14px 11px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:linear-gradient(145deg,#14151b,#101116)}.summary-icon{font-size:17px;color:var(--gold);margin-bottom:10px}.summary-number{font-size:21px;font-weight:750;letter-spacing:-.5px}.summary-label{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 1px 13px}.section-title{font-size:15px;font-weight:750}.section-subtitle{font-size:10px;color:var(--dim);margin-top:4px}.sample-label{font-size:9px;color:var(--dim);border:1px solid rgba(255,255,255,.1);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding:1px 0 8px;scrollbar-width:none}.filter-row::-webkit-scrollbar{display:none}.filter-btn{flex:0 0 auto;border:1px solid rgba(255,255,255,.09);background:var(--surface);color:var(--muted);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:650}.filter-btn.active{border-color:rgba(242,189,76,.55);background:rgba(242,189,76,.1);color:var(--gold-soft)}
+.ticket-list{display:grid;gap:11px}.ticket-card{border:1px solid rgba(255,255,255,.08);border-radius:15px;background:linear-gradient(145deg,#121319,#0e0f14);padding:16px;transition:border-color .2s}.ticket-card.selected{border-color:rgba(242,189,76,.42)}.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ticket-id{font-size:10px;color:var(--gold);font-weight:750;letter-spacing:.7px}.ticket-date{font-size:9px;color:var(--dim);margin-top:5px}.status{font-size:9px;font-weight:700;padding:6px 9px;border-radius:30px;white-space:nowrap;border:1px solid}.status.open{color:var(--blue);background:rgba(141,184,239,.08);border-color:rgba(141,184,239,.22)}.status.active{color:var(--gold-soft);background:rgba(242,189,76,.09);border-color:rgba(242,189,76,.24)}.status.strong{color:#c5a8ed;background:rgba(197,168,237,.09);border-color:rgba(197,168,237,.23)}.status.done{color:var(--green);background:rgba(128,203,160,.08);border-color:rgba(128,203,160,.22)}.status.closed{color:var(--muted);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}.ticket-name{font-size:14px;font-weight:750;margin-top:15px}.ticket-description{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}.ticket-meta{display:flex;gap:15px;flex-wrap:wrap;margin-top:13px}.meta-item{font-size:10px;color:var(--dim)}.meta-item strong{color:#d9d7d1;font-weight:650}.ticket-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.06)}.progress-copy{font-size:10px;color:var(--muted)}.progress-line{width:105px;height:4px;border-radius:10px;background:#292a31;margin-top:7px;overflow:hidden}.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft));border-radius:10px}.details-btn{border:0;background:transparent;color:var(--gold);font-size:10px;font-weight:750;padding:8px 0 8px 8px}
+.detail-panel{display:none;margin-top:13px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}.detail-panel.open{display:block;animation:fadeIn .2s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.detail-heading{font-size:11px;font-weight:750;margin-bottom:12px}.timeline{display:grid;gap:0;margin-bottom:15px}.timeline-item{display:grid;grid-template-columns:17px 1fr;gap:9px;position:relative;padding-bottom:14px}.timeline-item:not(:last-child)::after{content:"";position:absolute;left:6px;top:14px;bottom:0;width:1px;background:rgba(242,189,76,.22)}.timeline-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold);background:#17130b;z-index:1}.timeline-item.pending .timeline-dot{border-color:#50515a;background:#17181e}.timeline-copy strong{display:block;font-size:10px;font-weight:700}.timeline-copy span{display:block;font-size:9px;color:var(--dim);margin-top:4px;line-height:1.5}.detail-note{padding:11px 12px;border-radius:10px;background:rgba(242,189,76,.06);color:var(--muted);font-size:10px;line-height:1.65;margin-bottom:13px}.detail-actions{display:flex;gap:9px}.wa-btn,.secondary-btn{min-height:42px;border-radius:9px;padding:0 13px;font-size:10px;font-weight:750}.wa-btn{flex:1;border:1px solid rgba(128,203,160,.35);background:rgba(128,203,160,.1);color:var(--green)}.secondary-btn{border:1px solid rgba(255,255,255,.1);background:var(--surface);color:var(--muted)}
+.empty-state{display:none;text-align:center;padding:30px 18px;border:1px dashed rgba(255,255,255,.13);border-radius:14px;color:var(--muted);font-size:11px;line-height:1.7}.empty-state strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}.support-card{margin-top:22px;padding:17px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(130deg,rgba(242,189,76,.08),rgba(16,17,22,.8))}.support-top{display:flex;gap:11px;align-items:center}.support-icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:rgba(242,189,76,.12);display:grid;place-items:center;color:var(--gold);font-size:18px}.support-title{font-size:12px;font-weight:750}.support-copy{font-size:10px;color:var(--muted);line-height:1.6;margin-top:4px}.support-btn{width:100%;min-height:43px;margin-top:14px;border:1px solid rgba(242,189,76,.45);border-radius:9px;background:rgba(242,189,76,.09);color:var(--gold-soft);font-size:10px;font-weight:750}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;width:100%;min-height:77px;padding:10px 7px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(12,13,18,.96);backdrop-filter:blur(18px);border-top:1px solid rgba(242,189,76,.17)}.nav-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:var(--dim);font-size:10px;font-weight:550}.nav-icon{font-size:19px;line-height:1}.nav-item.active{color:var(--gold)}.nav-item.active::before{content:"";position:absolute;top:-10px;width:24px;height:2px;border-radius:5px;background:var(--gold);box-shadow:0 0 10px rgba(242,189,76,.5)}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));transform:translate(-50%,15px);width:max-content;max-width:calc(100% - 35px);padding:12px 17px;background:#202127;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:11px;opacity:0;pointer-events:none;transition:.25s;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){main{padding-top:38px}.header{padding-left:max(22px,calc((100% - 680px)/2));padding-right:max(22px,calc((100% - 680px)/2))}}
+@media(max-width:360px){.summary-card{padding:12px 8px}.summary-number{font-size:18px}.ticket-card{padding:14px}.ticket-meta{gap:9px}}
+
+/* KRIB official wordmark */
+.krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
+.brand{align-items:center}
+@media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
+</style>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style><link rel="icon" type="image/png" href="krib-logo.png"><link rel="apple-touch-icon" href="krib-logo.png"></head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div>
+  <div class="header-actions" style="display:flex;align-items:center;gap:10px">
+<a class="icon-button" href="ticket-management.html" aria-label="Ticket Management" title="Ticket Management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V9a3 3 0 0 0 0 6v2.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V15a3 3 0 0 0 0-6z"/><path d="M13 8v2m0 4v2"/></svg></a>
+<a class="icon-button" href="results.html" aria-label="Results" title="Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path d="m8 12 2.5 2.5L16.5 8.5"/></svg></a>
+</div>
+</header>
+<main>
+  <div class="eyebrow">Your KRIB activity</div>
+  <h1>Ticket Management</h1>
+  <p class="intro">Keep track of your requests, follow their progress, and continue conversations with the KRIB team from one place.</p>
+
+  <section class="summary-grid" aria-label="Ticket summary">
+    <div class="summary-card"><div class="summary-icon">◷</div><div class="summary-number" id="activeCount">—</div><div class="summary-label">Active tickets</div></div>
+    <div class="summary-card"><div class="summary-icon">✓</div><div class="summary-number" id="completedCount">—</div><div class="summary-label">Completed</div></div>
+    <div class="summary-card"><div class="summary-icon">▤</div><div class="summary-number" id="totalCount">—</div><div class="summary-label">Total tickets</div></div>
+  </section>
+
+  <div class="section-head"><div><div class="section-title">Your tickets</div><div class="section-subtitle">Select a ticket to view its progress and details</div></div><span class="sample-label" id="dataLabel">LIVE DATA</span></div>
+  <div class="filter-row" role="group" aria-label="Filter tickets">
+    <button class="filter-btn active" data-filter="All">All tickets</button>
+    <button class="filter-btn" data-filter="Active">Active</button>
+    <button class="filter-btn" data-filter="Open">Open</button>
+    <button class="filter-btn" data-filter="Strong Progress">Strong progress</button>
+    <button class="filter-btn" data-filter="Done">Done</button>
+    <button class="filter-btn" data-filter="Closed">Closed</button>
+  </div>
+
+  <section class="ticket-list" id="ticketList" aria-live="polite">
+    <div class="empty-state" id="loadingState" style="display:block">
+      <strong>Loading your tickets…</strong>Please wait while KRIB retrieves your requests.
+    </div>
+  </section>
+  <div class="empty-state" id="emptyState"><strong>No tickets in this category</strong>Tickets matching this filter will appear here.</div>
+
+  <section class="support-card"><div class="support-top"><div class="support-icon">✦</div><div><div class="support-title">Need help with a request?</div><div class="support-copy">Contact the KRIB team and include your ticket ID so we can assist you faster.</div></div></div><button class="support-btn" id="supportBtn" type="button">Contact KRIB on WhatsApp ↗</button></section>
+</main>
+<<nav class="bottom-nav">
+      <a href="home.html" class="nav-item active">
+        <span class="nav-icon">🏡</span>
+        <span>Home</span>
+      </a>
+
+      <a href="krib-my-requests.html" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span>My Requests</span>
+      </a>
+
+      <a href="notification.html" class="nav-item ">
+        <span class="nav-icon">🔔</span>
+        <span>Notifications</span>
+      </a>
+
+  
+
+        <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://mkvrarkrmptuxvkvicfv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_rvOQ7ayPrfRdk8IEXy0ouA_VKzgIRL0";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const ticketList = document.getElementById("ticketList");
+const emptyState = document.getElementById("emptyState");
+const filterButtons = [...document.querySelectorAll(".filter-btn")];
+let currentUser = null;
+let ticketRows = [];
+let activeFilter = "All";
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function normalizedStatus(status) {
+  const value = String(status || "").trim().toLowerCase().replace(/[_-]+/g, " ");
+  if (value === "strong progress" || value === "strong_progress") return "Strong Progress";
+  if (value === "done" || value === "completed" || value === "complete") return "Done";
+  if (value === "close" || value === "closed") return "Closed";
+  if (value === "active" || value === "open") return value[0].toUpperCase() + value.slice(1);
+  return value ? value.replace(/\\b\\w/g, char => char.toUpperCase()) : "Unknown";
+}
+
+function statusClass(status) {
+  const value = normalizedStatus(status);
+  if (value === "Open") return "open";
+  if (value === "Active") return "active";
+  if (value === "Strong Progress") return "strong";
+  if (value === "Done") return "done";
+  if (value === "Closed") return "closed";
+  return "closed";
+}
+
+function formatDate(value, includeTime = false) {
+  if (!value) return "Not available";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Not available";
+  const options = includeTime
+    ? { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }
+    : { day: "numeric", month: "short", year: "numeric" };
+  return date.toLocaleString(undefined, options);
+}
+
+function humanize(value) {
+  return String(value || "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\\b\\w/g, char => char.toUpperCase());
+}
+
+function requestTypeLabel(type) {
+  const value = String(type || "").toLowerCase();
+  if (value.includes("verify")) return "Verify a house";
+  if (value.includes("find")) return "Find a house";
+  return humanize(type || "Service request");
+}
+
+function getDetailValue(details, keys) {
+  if (!details || typeof details !== "object" || Array.isArray(details)) return null;
+  for (const key of keys) {
+    const foundKey = Object.keys(details).find(item => item.toLowerCase() === key.toLowerCase());
+    if (foundKey && details[foundKey] !== null && details[foundKey] !== undefined && String(details[foundKey]).trim() !== "") {
+      const value = details[foundKey];
+      if (typeof value === "object") return Array.isArray(value) ? value.join(", ") : JSON.stringify(value);
+      return String(value);
+    }
+  }
+  return null;
+}
+
+function requestSummary(row) {
+  const details = row.request_details || {};
+  const location = getDetailValue(details, ["location", "preferred_location", "city", "area", "address", "property_location"]);
+  const propertyType = getDetailValue(details, ["property_type", "house_type", "type", "apartment_type"]);
+  const bedrooms = getDetailValue(details, ["bedrooms", "number_of_bedrooms", "room_count"]);
+  const budget = getDetailValue(details, ["budget", "budget_range", "price_range", "maximum_budget", "max_budget"]);
+  const pieces = [];
+  if (propertyType) pieces.push(propertyType);
+  if (bedrooms) pieces.push(`${bedrooms} bedroom${bedrooms === "1" ? "" : "s"}`);
+  if (location) pieces.push(location);
+  if (budget) pieces.push(`Budget: ${budget}`);
+  if (!pieces.length) {
+    const description = getDetailValue(details, ["description", "property_description", "additional_details", "notes"]);
+    if (description) pieces.push(description);
+  }
+  return pieces.length ? pieces.join(" · ") : "Request details are available in your submitted request.";
+}
+
+function statusExplanation(status) {
+  const value = normalizedStatus(status);
+  const messages = {
+    "Open": "Your request has been received and is awaiting the next action from the KRIB team.",
+    "Active": "The KRIB team is currently working on your request.",
+    "Strong Progress": "Your request has progressed. The latest status is shown above.",
+    "Done": "The KRIB team has marked this request as completed.",
+    "Closed": "This request has been closed."
+  };
+  return messages[value] || "This is the latest status recorded for your request.";
+}
+
+function statusProgress(status) {
+  // This is a visual status indicator only; the database does not store stage history.
+  const values = { "Open": 20, "Active": 45, "Strong Progress": 75, "Done": 100, "Closed": 100 };
+  return values[normalizedStatus(status)] ?? 12;
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function createTicketCard(row) {
+  const status = normalizedStatus(row.status);
+  const details = row.request_details || {};
+  const card = makeElement("article", "ticket-card");
+  card.dataset.status = status;
+  card.dataset.ticket = row.ticket_id || row.id;
+
+  const top = makeElement("div", "ticket-top");
+  const identity = makeElement("div");
+  identity.append(
+    makeElement("div", "ticket-id", row.ticket_id || "Ticket ID pending"),
+    makeElement("div", "ticket-date", `Created ${formatDate(row.created_at)}`)
+  );
+  const badge = makeElement("span", `status ${statusClass(status)}`, status);
+  top.append(identity, badge);
+
+  const title = makeElement("div", "ticket-name", requestTypeLabel(row.request_type));
+  const description = makeElement("p", "ticket-description", requestSummary(row));
+
+  const meta = makeElement("div", "ticket-meta");
+  const requestMeta = makeElement("span", "meta-item");
+  requestMeta.append(document.createTextNode("Request: "), makeElement("strong", "", requestTypeLabel(row.request_type)));
+  const updateMeta = makeElement("span", "meta-item");
+  updateMeta.append(document.createTextNode("Last updated: "), makeElement("strong", "", formatDate(row.updated_at)));
+  meta.append(requestMeta, updateMeta);
+
+  const bottom = makeElement("div", "ticket-bottom");
+  const progressWrap = makeElement("div");
+  progressWrap.append(makeElement("div", "progress-copy", `Current status · ${status}`));
+  const progress = makeElement("div", "progress-line");
+  const fill = makeElement("span");
+  fill.style.width = `${statusProgress(status)}%`;
+  progress.append(fill);
+  progressWrap.append(progress);
+  const detailsButton = makeElement("button", "details-btn", "View details ↗");
+  detailsButton.type = "button";
+  detailsButton.setAttribute("aria-expanded", "false");
+  bottom.append(progressWrap, detailsButton);
+
+  const panel = makeElement("div", "detail-panel");
+  const heading = makeElement("div", "detail-heading", "Request details and latest status");
+  const timeline = makeElement("div", "timeline");
+  const received = makeElement("div", "timeline-item");
+  received.append(makeElement("span", "timeline-dot"));
+  const receivedCopy = makeElement("div", "timeline-copy");
+  receivedCopy.append(
+    makeElement("strong", "", "Request received"),
+    makeElement("span", "", `Your request was recorded on ${formatDate(row.created_at, true)}.`)
+  );
+  received.append(receivedCopy);
+
+  const latest = makeElement("div", `timeline-item${status === "Done" || status === "Closed" ? "" : " pending"}`);
+  latest.append(makeElement("span", "timeline-dot"));
+  const latestCopy = makeElement("div", "timeline-copy");
+  latestCopy.append(
+    makeElement("strong", "", `Latest status: ${status}`),
+    makeElement("span", "", `${statusExplanation(status)} Last recorded update: ${formatDate(row.updated_at, true)}.`)
+  );
+  latest.append(latestCopy);
+  timeline.append(received, latest);
+
+  const detailNote = makeElement("div", "detail-note", "This page displays the status currently saved for your ticket. A detailed stage-by-stage history will be available when KRIB records status history in the database.");
+  const actions = makeElement("div", "detail-actions");
+  const waButton = makeElement("button", "wa-btn", "↗ Continue on WhatsApp");
+  waButton.type = "button";
+  waButton.addEventListener("click", () => openWhatsApp(row.ticket_id || row.id));
+  const copyButton = makeElement("button", "secondary-btn", "Copy ID");
+  copyButton.type = "button";
+  copyButton.addEventListener("click", async () => {
+    const value = row.ticket_id || row.id;
+    try { await navigator.clipboard.writeText(value); showToast("Ticket ID copied: " + value); }
+    catch (error) { showToast("Ticket ID: " + value); }
+  });
+  actions.append(waButton, copyButton);
+  panel.append(heading, timeline, detailNote, actions);
+
+  detailsButton.addEventListener("click", () => {
+    const open = panel.classList.toggle("open");
+    detailsButton.setAttribute("aria-expanded", String(open));
+    detailsButton.textContent = open ? "Hide details ↑" : "View details ↗";
+    card.classList.toggle("selected", open);
+  });
+
+  card.append(top, title, description, meta, bottom, panel);
+  return card;
+}
+
+function updateSummary() {
+  const activeStatuses = ["Open", "Active", "Strong Progress"];
+  const active = ticketRows.filter(row => activeStatuses.includes(normalizedStatus(row.status))).length;
+  const completed = ticketRows.filter(row => normalizedStatus(row.status) === "Done").length;
+  document.getElementById("activeCount").textContent = active;
+  document.getElementById("completedCount").textContent = completed;
+  document.getElementById("totalCount").textContent = ticketRows.length;
+}
+
+function applyFilter(filter) {
+  activeFilter = filter;
+  filterButtons.forEach(button => button.classList.toggle("active", button.dataset.filter === filter));
+  renderTickets();
+}
+
+function renderTickets() {
+  ticketList.replaceChildren();
+  const visibleRows = ticketRows.filter(row => activeFilter === "All" || normalizedStatus(row.status) === activeFilter);
+  visibleRows.forEach(row => ticketList.append(createTicketCard(row)));
+  emptyState.style.display = visibleRows.length ? "none" : "block";
+  if (!ticketRows.length) {
+    emptyState.querySelector("strong").textContent = "No tickets yet";
+    emptyState.lastChild.textContent = "Your approved and issued KRIB tickets will appear here.";
+  } else if (!visibleRows.length) {
+    emptyState.querySelector("strong").textContent = "No tickets in this category";
+    emptyState.lastChild.textContent = "Tickets matching this filter will appear here.";
+  }
+  updateSummary();
+}
+
+function openWhatsApp(ticketId = "") {
+  const message = ticketId
+    ? `Hello KRIB, I need an update on my request. My ticket ID is ${ticketId}.`
+    : "Hello KRIB, I need assistance with my request.";
+  window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+}
+
+filterButtons.forEach(button => button.addEventListener("click", () => applyFilter(button.dataset.filter)));
+document.getElementById("supportBtn").addEventListener("click", () => openWhatsApp());
+
+async function loadTickets() {
+  const { data, error } = await supabaseClient
+    .from("service_requests")
+    .select("id,user_id,request_type,ticket_id,status,request_details,payment_status,amount_paid,created_at,updated_at")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Could not load KRIB tickets:", error);
+    ticketList.replaceChildren();
+    emptyState.style.display = "block";
+    emptyState.querySelector("strong").textContent = "Unable to load your tickets";
+    emptyState.lastChild.textContent = "Please refresh. If the problem continues, check the service_requests SELECT policy and authenticated-user permissions in Supabase.";
+    showToast("Could not load tickets from KRIB.");
+    return;
+  }
+
+  ticketRows = data || [];
+  renderTickets();
+}
+
+async function initializeTicketManagement() {
+  if (!window.supabase) {
+    ticketList.replaceChildren();
+    emptyState.style.display = "block";
+    emptyState.querySelector("strong").textContent = "Connection library unavailable";
+    emptyState.lastChild.textContent = "Refresh the page to load the Supabase client library.";
+    return;
+  }
+  const { data: { user }, error } = await supabaseClient.auth.getUser();
+  if (error || !user) {
+    window.location.href = "login.html";
+    return;
+  }
+  currentUser = user;
+  await loadTickets();
+}
+
+initializeTicketManagement();
+</script>
+</body>
+</html>
+
+</body>
+</html>

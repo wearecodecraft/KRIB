@@ -18,8 +18,11 @@ main{width:100%;max-width:680px;margin:auto;padding:25px 18px}.eyebrow{color:var
 .krib-logo{display:block;width:auto;height:40px;max-width:150px;object-fit:contain;flex:0 0 auto}
 .brand{align-items:center}
 @media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
-</style><style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head><body><div class="app">
-<header class="header"><div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div><div class="header-actions"><button class="icon-button" type="button" aria-label="Help" onclick="showToast('Help centre coming soon.')">?</button><button class="icon-button" type="button" aria-label="Profile" onclick="window.scrollTo({top:0,behavior:'smooth'})">♙</button></div></header>
+</style><style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style><link rel="icon" type="image/png" href="krib-logo.png"><link rel="apple-touch-icon" href="krib-logo.png"></head><body><div class="app">
+<header class="header"><div class="brand"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></div><div class="header-actions" style="display:flex;align-items:center;gap:10px">
+<a class="icon-button" href="ticket-management.html" aria-label="Ticket Management" title="Ticket Management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V9a3 3 0 0 0 0 6v2.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V15a3 3 0 0 0 0-6z"/><path d="M13 8v2m0 4v2"/></svg></a>
+<a class="icon-button" href="results.html" aria-label="Results" title="Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path d="m8 12 2.5 2.5L16.5 8.5"/></svg></a>
+</div></header>
 <main><div class="eyebrow">Your account</div><h1>My Profile</h1><p class="intro">Manage your personal information, account preferences and security settings.</p>
 <section class="profile-hero"><div class="avatar" id="avatarInitials">U</div><div style="min-width:0"><div class="profile-name" id="heroName">Your name</div><div class="profile-email" id="heroEmail">Add your email address</div><span class="member-tag">KRIB CLIENT ACCOUNT</span></div></section>
 <section class="profile-section"><div class="profile-section-head"><div class="profile-section-title">Personal information</div><button class="edit-link" id="editToggle" type="button">Edit details ↗</button></div>
@@ -28,7 +31,31 @@ main{width:100%;max-width:680px;margin:auto;padding:25px 18px}.eyebrow{color:var
 <section class="profile-section"><div class="profile-section-head"><div class="profile-section-title">Account & preferences</div></div><div class="profile-card"><button class="menu-row" type="button" data-action="requests"><span class="menu-icon">▤</span><span class="menu-copy"><strong>My requests</strong><span>View your property requests and their progress</span></span><span class="menu-arrow">›</span></button><button class="menu-row" type="button" data-action="saved"><span class="menu-icon">♡</span><span class="menu-copy"><strong>Saved properties</strong><span>Review properties you have shortlisted</span></span><span class="menu-arrow">›</span></button><button class="menu-row" type="button" data-action="notifications"><span class="menu-icon">♧</span><span class="menu-copy"><strong>Notifications</strong><span>Stay updated on your KRIB activity</span></span><span class="menu-arrow">›</span></button><button class="menu-row" type="button" data-action="security"><span class="menu-icon">⌑</span><span class="menu-copy"><strong>Account security</strong><span>Password and sign-in settings</span></span><span class="menu-arrow">›</span></button><button class="menu-row" type="button" data-action="support"><span class="menu-icon">?</span><span class="menu-copy"><strong>Help & support</strong><span>Get assistance from the KRIB team</span></span><span class="menu-arrow">›</span></button></div></section>
 <div class="notice">Your profile details help KRIB communicate with you about your requests. Keep your contact information accurate. Your profile is securely linked to your KRIB account. Your email is managed through account authentication.</div>
 <section class="danger-card"><strong>Sign out</strong><p>Sign out of your KRIB account on this device.</p><button class="danger-btn" id="signOutBtn" type="button">Sign out ↗</button></section>
-</main><nav class="bottom-nav"><a href="home.html" class="nav-item"><span class="nav-icon">⌂</span><span>Home</span></a><a href="krib-my-requests.html" class="nav-item"><span class="nav-icon">▤</span><span>My Requests</span></a><a href="notification.html" class="nav-item"><span class="nav-icon">♧</span><span>Notifications</span></a><a href="profile.html" class="nav-item active" aria-current="page"><span class="nav-icon">♙</span><span>Profile</span></a></nav><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+</main>
+<nav class="bottom-nav">
+      <a href="home.html" class="nav-item active">
+        <span class="nav-icon">🏡</span>
+        <span>Home</span>
+      </a>
+
+      <a href="krib-my-requests.html" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span>My Requests</span>
+      </a>
+
+      <a href="notification.html" class="nav-item ">
+        <span class="nav-icon">🔔</span>
+        <span>Notifications</span>
+      </a>
+
+  
+
+        <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KRIB_SUPABASE_URL = "https://mkvrarkrmptuxvkvicfv.supabase.co";

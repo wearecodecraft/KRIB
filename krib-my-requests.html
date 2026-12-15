@@ -20,15 +20,15 @@
 .brand{align-items:center}
 @media(max-width:520px){.krib-logo{height:34px;max-width:128px}}
 </style>
-<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style></head>
+<style>.auth-krib-logo{height:42px;max-width:165px}.welcome-krib-logo{height:54px;max-width:190px}.topbar .brand .krib-logo{height:40px}</style><link rel="icon" type="image/png" href="krib-logo.png"><link rel="apple-touch-icon" href="krib-logo.png"></head>
 <body>
 <main class="app-shell">
 <header class="topbar">
   <a class="brand" href="home.html" aria-label="KRIB home"><img class="krib-logo" src="krib-logo.png" alt="KRIB — Find, Verify, Move"></a>
-  <div class="top-actions">
-    <button class="icon-btn" aria-label="Notifications" onclick="notify('Notifications will appear here')"><span class="notification-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
-    <button class="icon-btn" aria-label="Profile" onclick="notify('Profile page will be connected next')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg></button>
-  </div>
+  <div class="header-actions" style="display:flex;align-items:center;gap:10px">
+<a class="icon-button" href="ticket-management.html" aria-label="Ticket Management" title="Ticket Management"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V9a3 3 0 0 0 0 6v2.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V15a3 3 0 0 0 0-6z"/><path d="M13 8v2m0 4v2"/></svg></a>
+<a class="icon-button" href="results.html" aria-label="Results" title="Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path d="m8 12 2.5 2.5L16.5 8.5"/></svg></a>
+</div>
 </header>
 <section>
   <div class="eyebrow">Your KRIB activity</div>
@@ -52,27 +52,28 @@
 <button class="new-request" id="newRequestButton" type="button">＋ &nbsp; Create a new request</button>
 </main>
  <nav class="bottom-nav">
-      <a href="home.html" class="nav-item">
-        <span class="nav-icon">⌂</span>
+      <a href="home.html" class="nav-item ">
+        <span class="nav-icon">🏡</span>
         <span>Home</span>
       </a>
 
-      <a href="krib-my-requests.html" class="nav-item active">
-        <span class="nav-icon">▤</span>
+      <a href="krib-my-requests.html" class="nav-item active" >
+        <span class="nav-icon">📋</span>
         <span>My Requests</span>
       </a>
 
       <a href="notification.html" class="nav-item ">
-        <span class="nav-icon">♧</span>
+        <span class="nav-icon">🔔</span>
         <span>Notifications</span>
       </a>
 
-      <a href="profile.html" class="nav-item">
-        <span class="nav-icon">♙</span>
+  
+
+        <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span>
         <span>Profile</span>
       </a>
     </nav>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="supabase-config.js"></script>
@@ -161,7 +162,7 @@
     if (error) { console.error("KRIB My Requests:", error); emptyState.textContent = "Your payment submissions could not be loaded: " + error.message; emptyState.style.display = "block"; return; }
     submissions = data || []; render();
   }
-  $("newRequestButton")?.addEventListener("click", () => { window.location.href = "krib-home.html"; });
+  $("newRequestButton")?.addEventListener("click", () => { window.location.href = "home.html"; });
   initialize().catch(error => { console.error(error); emptyState.textContent = "Something went wrong while loading your submissions."; emptyState.style.display = "block"; });
 })();
 </script>
